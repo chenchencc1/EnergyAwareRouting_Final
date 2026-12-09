@@ -1,0 +1,508 @@
+{
+  "config": {
+    "alpha": 0.5,
+    "capacity": 100,
+    "communication": {
+      "probes": 20,
+      "transition": [
+        [
+          0.92,
+          0.07,
+          0.01
+        ],
+        [
+          0.15,
+          0.75,
+          0.1
+        ],
+        [
+          0,
+          0.25,
+          0.75
+        ]
+      ],
+      "warmup": 30
+    },
+    "days": 7,
+    "deadline": 200,
+    "diagnostic_seeds": [
+      90,
+      91
+    ],
+    "fallback": "zero",
+    "formal_seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219
+    ],
+    "hidden": 32,
+    "k": 10,
+    "methods": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "Ideal",
+      "R_GRU",
+      "E_tuned",
+      "F_v2",
+      "G_v2",
+      "G_gap",
+      "G_noSOC"
+    ],
+    "model_dir": "checkpoints/w10_h32",
+    "nodes": 20,
+    "physics": {
+      "dt": 0.08333333333333333,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "grid_limit": 55,
+      "initial_soc": 0.5,
+      "load_max": 100,
+      "load_min": 40,
+      "pmax": 30,
+      "pv_peak": 50,
+      "soc_max": 0.9,
+      "soc_min": 0.1
+    },
+    "routing": {
+      "alpha_fixed": 0.2,
+      "alpha_max": 0.6,
+      "alpha_min": 0.1,
+      "charge_value_lambda": 0,
+      "cost_type": "log",
+      "epsilon": 1e-06,
+      "soc_delay_periods": 1
+    },
+    "scenarios": [
+      "normal",
+      "pv",
+      "load",
+      "grid",
+      "pv_reference",
+      "pv_stress"
+    ],
+    "selection": "minimum mean ENS per day across all six predefined scenarios; ontime decrease <= 0.01 relative to tuned fixed baseline",
+    "validation_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "window": 10
+  },
+  "cases": [
+    {
+      "id": "fault_0",
+      "fault": 0
+    },
+    {
+      "id": "fault_0.1",
+      "fault": 0.1
+    },
+    {
+      "id": "fault_0.2",
+      "fault": 0.2
+    },
+    {
+      "id": "fault_0.3",
+      "fault": 0.3
+    },
+    {
+      "id": "fault_0.4",
+      "fault": 0.4
+    },
+    {
+      "id": "energy_normal",
+      "scenario": "normal",
+      "fault": 0.2
+    },
+    {
+      "id": "energy_pv",
+      "scenario": "pv",
+      "fault": 0.2
+    },
+    {
+      "id": "energy_load",
+      "scenario": "load",
+      "fault": 0.2
+    },
+    {
+      "id": "energy_grid",
+      "scenario": "grid",
+      "fault": 0.2
+    },
+    {
+      "id": "energy_pv_reference",
+      "scenario": "pv_reference",
+      "fault": 0.2
+    },
+    {
+      "id": "energy_pv_stress",
+      "scenario": "pv_stress",
+      "fault": 0.2
+    },
+    {
+      "id": "recovery_1",
+      "duration": 1,
+      "fault": 0.3
+    },
+    {
+      "id": "recovery_2",
+      "duration": 2,
+      "fault": 0.3
+    },
+    {
+      "id": "recovery_4",
+      "duration": 4,
+      "fault": 0.3
+    },
+    {
+      "id": "recovery_8",
+      "duration": 8,
+      "fault": 0.3
+    },
+    {
+      "id": "sensitivity_nodes_10",
+      "fault": 0.2,
+      "nodes": 10
+    },
+    {
+      "id": "sensitivity_nodes_20",
+      "fault": 0.2,
+      "nodes": 20
+    },
+    {
+      "id": "sensitivity_nodes_50",
+      "fault": 0.2,
+      "nodes": 50
+    },
+    {
+      "id": "sensitivity_nodes_100",
+      "fault": 0.2,
+      "nodes": 100
+    },
+    {
+      "id": "sensitivity_k_5",
+      "fault": 0.2,
+      "k": 5
+    },
+    {
+      "id": "sensitivity_k_10",
+      "fault": 0.2,
+      "k": 10
+    },
+    {
+      "id": "sensitivity_k_20",
+      "fault": 0.2,
+      "k": 20
+    },
+    {
+      "id": "sensitivity_window_5",
+      "fault": 0.2,
+      "window": 5
+    },
+    {
+      "id": "sensitivity_window_10",
+      "fault": 0.2,
+      "window": 10
+    },
+    {
+      "id": "sensitivity_window_20",
+      "fault": 0.2,
+      "window": 20
+    },
+    {
+      "id": "sensitivity_window_30",
+      "fault": 0.2,
+      "window": 30
+    },
+    {
+      "id": "sensitivity_hidden_16",
+      "fault": 0.2,
+      "hidden": 16
+    },
+    {
+      "id": "sensitivity_hidden_32",
+      "fault": 0.2,
+      "hidden": 32
+    },
+    {
+      "id": "sensitivity_hidden_64",
+      "fault": 0.2,
+      "hidden": 64
+    },
+    {
+      "id": "sensitivity_capacity_50",
+      "fault": 0.2,
+      "capacity": 50
+    },
+    {
+      "id": "sensitivity_capacity_100",
+      "fault": 0.2,
+      "capacity": 100
+    },
+    {
+      "id": "sensitivity_capacity_200",
+      "fault": 0.2,
+      "capacity": 200
+    },
+    {
+      "id": "sensitivity_deadline_50",
+      "fault": 0.2,
+      "deadline": 50
+    },
+    {
+      "id": "sensitivity_deadline_100",
+      "fault": 0.2,
+      "deadline": 100
+    },
+    {
+      "id": "sensitivity_deadline_200",
+      "fault": 0.2,
+      "deadline": 200
+    },
+    {
+      "id": "sensitivity_deadline_500",
+      "fault": 0.2,
+      "deadline": 500
+    },
+    {
+      "id": "sensitivity_alpha_0.2",
+      "fault": 0.2,
+      "alpha": 0.2
+    },
+    {
+      "id": "sensitivity_alpha_0.4",
+      "fault": 0.2,
+      "alpha": 0.4
+    },
+    {
+      "id": "sensitivity_alpha_0.6",
+      "fault": 0.2,
+      "alpha": 0.6
+    },
+    {
+      "id": "sensitivity_alpha_0.8",
+      "fault": 0.2,
+      "alpha": 0.8
+    },
+    {
+      "id": "sensitivity_fallback_zero",
+      "fault": 0.2,
+      "fallback": "zero"
+    },
+    {
+      "id": "sensitivity_fallback_hold",
+      "fault": 0.2,
+      "fallback": "hold"
+    },
+    {
+      "id": "sensitivity_dynamic_0.1_0.6",
+      "fault": 0.2,
+      "routing_override": {
+        "alpha_min": 0.1,
+        "alpha_max": 0.6
+      }
+    },
+    {
+      "id": "sensitivity_dynamic_0.2_0.8",
+      "fault": 0.2,
+      "routing_override": {
+        "alpha_min": 0.2,
+        "alpha_max": 0.8
+      }
+    },
+    {
+      "id": "sensitivity_dynamic_0.4_0.8",
+      "fault": 0.2,
+      "routing_override": {
+        "alpha_min": 0.4,
+        "alpha_max": 0.8
+      }
+    },
+    {
+      "id": "sensitivity_lambda_0",
+      "fault": 0.2,
+      "routing_override": {
+        "charge_value_lambda": 0
+      }
+    },
+    {
+      "id": "sensitivity_lambda_0.5",
+      "fault": 0.2,
+      "routing_override": {
+        "charge_value_lambda": 0.5
+      }
+    },
+    {
+      "id": "sensitivity_lambda_1",
+      "fault": 0.2,
+      "routing_override": {
+        "charge_value_lambda": 1
+      }
+    },
+    {
+      "id": "sensitivity_soc_delay_1",
+      "fault": 0.2,
+      "routing_override": {
+        "soc_delay_periods": 1
+      }
+    },
+    {
+      "id": "sensitivity_soc_delay_3",
+      "fault": 0.2,
+      "routing_override": {
+        "soc_delay_periods": 3
+      }
+    },
+    {
+      "id": "sensitivity_soc_delay_6",
+      "fault": 0.2,
+      "routing_override": {
+        "soc_delay_periods": 6
+      }
+    },
+    {
+      "id": "iid",
+      "fault": 0.2,
+      "iid": true
+    }
+  ],
+  "seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219
+  ],
+  "methods": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "Ideal",
+    "R_GRU",
+    "E_tuned",
+    "F_v2",
+    "G_v2",
+    "G_gap",
+    "G_noSOC"
+  ],
+  "days": 7,
+  "aliases": {
+    "ablation": "energy_grid"
+  },
+  "primary_comparisons": [
+    "G_v2 minus E_tuned",
+    "G_v2 minus R_GRU"
+  ],
+  "primary_family": "two ENS comparisons in each of six energy scenarios; Holm over all 12",
+  "sources": {
+    "src/environment.py": "ffd003be57827d054476b16ec12f40a1617b73368564eaa397c0a318e86ff42d",
+    "src/environment_final.py": "48202cf196323aee8ddfb65433877ac7b3af345183da6d92d253acef337dfd86",
+    "src/final_support.py": "c64ae38e8a8990291e56df8fd42d57653ac82e056dbe26781be3ebe0834bc82d",
+    "src/prediction.py": "4a28fbe0b59b5c81796ee3cd5c5e679a6f6c7dee48fba334925e42f7e48bfdd9",
+    "src/reporting.py": "67ce76e9c09c1e1483e948567954678daa80952d88c920987931fba227bdbfb3",
+    "src/reporting_final.py": "7de6200e57b2a5dd7a5d7f5c1287bb5f3546c82c0b97bcb06bdb858ada5cd2bb",
+    "src/routing.py": "5258161b7b924f8445bf58aae64c070552478b5e432e4f701389dc66373d233c",
+    "src/routing_final.py": "79814def1d3025d214e84b24d1527e62901b533b13447dc351566d799b145cd6",
+    "src/simulation.py": "fe39ed4115ec1874200e8f5e2154c413e0c7dde3bcbe09d2ac1948d06add5a9f",
+    "src/simulation_final.py": "36caf0369b9911983bc9874094e9482fc42a6d85a30918f3e634228858b76822",
+    "src/simulation_v2.py": "56b2c2f06a5839ebd94d69936eb116c6ec5cc195a9349d39e3c0e2dde6d89665"
+  },
+  "models": {
+    "checkpoints/w10_h16/GRU.pt": "ec45b137df613815db55344bc3c275b62d11fe2136dee218cc198792c2fa53d3",
+    "checkpoints/w10_h16/LSTM.pt": "9f83c4042fc3efdfbafd08b7ba66bbaee6cd96df52c46fa5d25a336fec29c9f0",
+    "checkpoints/w10_h16/RF.pkl": "3b3990a08c00b71837303f46ca965679d74ac94682ac5924bf460740a165f8a1",
+    "checkpoints/w10_h16/complete.json": "542fa247e2047bbcb2d98a8acc7a64c16810662928752df8f6135e8213b721e3",
+    "checkpoints/w10_h16/history.json": "eceaae3dd42e088aea830ad27a4a4082a9f2e7f36b7aff0baf15a240695cce08",
+    "checkpoints/w10_h16/metrics.csv": "2b7cd8f99b7a8c66a0d4627312f9b29179d5c1e748805747a79dc8e64c192003",
+    "checkpoints/w10_h16/normalization.npz": "9f5ed18154ab7f57c550341ad70d6bcf7773a796b379d7f33b67759d6bef722e",
+    "checkpoints/w10_h16/test_predictions.npz": "3a0f2ce3228172b8b3471c93280b9ec3a410c8ff5f3fd9ee67301f03ec0a7ec8",
+    "checkpoints/w10_h32/GRU.pt": "7a500eb225b1dc65087f9841e26c20e7f725f3e05b8b2e935ebcbc7a12f62c5b",
+    "checkpoints/w10_h32/LSTM.pt": "b6765e5fb954265843e5edb7264a13cdd877674f4f4d5b60354ad347a3d27b2c",
+    "checkpoints/w10_h32/RF.pkl": "3b3990a08c00b71837303f46ca965679d74ac94682ac5924bf460740a165f8a1",
+    "checkpoints/w10_h32/complete.json": "eb88f1e98949d95ecd13e7aba1634e131272c8179ab2c97e58e6f099891e5b17",
+    "checkpoints/w10_h32/history.json": "aa9cbb4a1571d0474d4f924d797c49cc22e046652b1a3f002b18a7ab40afa0d9",
+    "checkpoints/w10_h32/metrics.csv": "282bdcc85394bf3ad37bf8b8d3dfafaf10089e9602fff05a0c4f5ba14f8efa78",
+    "checkpoints/w10_h32/normalization.npz": "9f5ed18154ab7f57c550341ad70d6bcf7773a796b379d7f33b67759d6bef722e",
+    "checkpoints/w10_h32/test_predictions.npz": "df9b3787d9c2be866c8fb7cafbeeca4073c7c476e96019b0280b643e6a6e755e",
+    "checkpoints/w10_h64/GRU.pt": "fb930c2ee3aca18345d4d7f017273f36115a9d4657c4ffb75768560f8cdfbcb2",
+    "checkpoints/w10_h64/LSTM.pt": "160bd2eeeeccccef95a438e8c39d83c80c2a8fbbcceda73a4e20c076295d7e39",
+    "checkpoints/w10_h64/RF.pkl": "3b3990a08c00b71837303f46ca965679d74ac94682ac5924bf460740a165f8a1",
+    "checkpoints/w10_h64/complete.json": "d0745590d25e1ff23892ae5ccfba793b3a6f5d88e25e15d18ceafeec2951ab3c",
+    "checkpoints/w10_h64/history.json": "120c8cfe2e9d44e8b1bb72b0e70fccba2ef0f5a0cf216b2510cd410f674ea37d",
+    "checkpoints/w10_h64/metrics.csv": "1bd01f41d618277451159781265cdcf1a599a3edd2c96d93be56341f39e3ac46",
+    "checkpoints/w10_h64/normalization.npz": "9f5ed18154ab7f57c550341ad70d6bcf7773a796b379d7f33b67759d6bef722e",
+    "checkpoints/w10_h64/test_predictions.npz": "263cee1e60db25f7cdbdaf47b6b9241b9ae246d7542af539d83e328ae01cc9bc",
+    "checkpoints/w20_h32/GRU.pt": "d741077b2fe4bfaa66d2c09aed4c34991ef923ba91df2744ab351e2bd8cbc524",
+    "checkpoints/w20_h32/LSTM.pt": "bca331195faffe8dc622f37f9557d856df674128c61f584d4b4c4a0e8c6598e0",
+    "checkpoints/w20_h32/RF.pkl": "44a7090fb8ad9d86c1794b23a4aaafc628dd83708e35b26582c927cfd1adba8b",
+    "checkpoints/w20_h32/complete.json": "b9e6237d8d96bb3bc5ddf764d7a52936be690748038d06be28e53e7772319153",
+    "checkpoints/w20_h32/history.json": "f476cdc73c5bc4bd7aa6ffaf5c7cc666590242635e81dea4851e4cdb1b1dd862",
+    "checkpoints/w20_h32/metrics.csv": "facad3bdd8a34189bdb6af98f3b916cfc0ec3250670624259eacb44ac82d5780",
+    "checkpoints/w20_h32/normalization.npz": "5fd9c901bde12d8531a40a08b5d535437e780795091cb33304d6a4c48d87dd52",
+    "checkpoints/w20_h32/test_predictions.npz": "dc02f3727262932e191f5fcec0e31f467ef24046b5d21338304950decfd8a769",
+    "checkpoints/w30_h32/GRU.pt": "d739aeb5acaa72cbe5554f0dd33e4b443139921450162dd0fe7254ae49cefe30",
+    "checkpoints/w30_h32/LSTM.pt": "79e7390465544e81c3df807b65d2f5aedcf63556e0c481465696b648742e2347",
+    "checkpoints/w30_h32/RF.pkl": "874317b5c4cff791ffc21bb929d6d1f61ad72b1680e3256b60d5cf10d377aa83",
+    "checkpoints/w30_h32/complete.json": "b2e9d6a19e64fe4c39a29d5444fd9b43ba58ed60b83f9ea198c8489365f82114",
+    "checkpoints/w30_h32/history.json": "6eeb1f839ca6fb5e82ab28f6da522d083b6a703dfbacfde380081a492f7d9f3b",
+    "checkpoints/w30_h32/metrics.csv": "d467e37b3f0e41ae17633cf9677c4188f65c61cbf0bf0eb4b30ebad51cb453ea",
+    "checkpoints/w30_h32/normalization.npz": "8732af9936f8ff1c08ccd5c6afdf3a1f672ef7f5edb5423ff373a59d97c2822b",
+    "checkpoints/w30_h32/test_predictions.npz": "872eb3fda300f033ea80ad68849602fa289d44a7d16ed79ce63613806726fa80",
+    "checkpoints/w5_h32/GRU.pt": "0990265087e93769b3ea942884f74568f6f3a60ea3c7ce3816188398ffef67c8",
+    "checkpoints/w5_h32/LSTM.pt": "57fcf2c412b2dafb58bdd8a797394944efedece6b9a3d8421e94612ac9c0b4bd",
+    "checkpoints/w5_h32/RF.pkl": "62f2340a2e70fbb3330e14d7e1f67b65b5c23401f052031ca5efef5a19136766",
+    "checkpoints/w5_h32/complete.json": "062960678566a10c948f21be0bbd1eca22d27e0d4fd187522fbd5990ae002121",
+    "checkpoints/w5_h32/history.json": "c1c8d69d07935f4bd52df33a6c37534470aceb0c66815fc914fcbbd1e7b606df",
+    "checkpoints/w5_h32/metrics.csv": "eefd6fd4dabb5f34a85c82e947c7194fa7e8c3f88886bd1cc71a6197a8d8e1ef",
+    "checkpoints/w5_h32/normalization.npz": "19db6d3b94bd1360c4c3a49a7c18057dea78dfb0fe7e467b04c04ca0742cbbae",
+    "checkpoints/w5_h32/test_predictions.npz": "2a357c0aa0e728693d86e753b20e351877ee46c00113617348b57a07e14c70c6"
+  }
+}
