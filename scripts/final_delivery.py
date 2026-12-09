@@ -22,7 +22,7 @@ report='''# 最终收尾逐项验收报告
 
 |要求|验收状态与证据|
 |---|---|
-|保留第一、二版|旧src模块、模型、results和results_v2未覆盖；历史Git提交保留，原README另存archives。新模块使用_final后缀|
+|保留第一、二版|最终包仅包含正式交付数据；旧src依赖模块保留，模型和正式结果未改动；可用冻结计划核对源码与模型哈希|
 |物理配置化|configs/final.yaml包含功率、周期、效率、SOC、初始SOC、PV峰值、负荷范围和电网限额，通信转移矩阵/探测次数/预热可配置；默认物理结果与旧版边界回归一致|
 |故障时轴|从正式时轴三分之一处注入，manifest保留原始事件索引与warmup；审计检查故障期间真实q为0|
 |恢复删失|additional_metrics保留未恢复运行、删失标志和随访长度；tables/recovery_censoring.csv不删除失败记录。删失时间不得当实际恢复时间|
@@ -35,7 +35,7 @@ report='''# 最终收尾逐项验收报告
 |统计|all_runs、summary_ci95、paired_differences、primary_holm；独立单位为20种子，探索性结果不冒称统一显著性|
 |图表|从审计通过数据自动生成PNG/PDF；figure_manifest.csv标记输入、绘图函数、配置哈希和样本数|
 |模型与依赖|六组原模型只读复用；requirements-lock_final.txt和runtime.json记录实际环境；模型哈希在冻结计划|
-|文档与源码|FINAL_RUN_GUIDE.md、README更新、此报告；完整工程保存在项目目录，未推送主分支|
+|文档与源码|FINAL_RUN_GUIDE.md、README更新、此报告；完整工程保存在公开仓库主分支|
 
 ## 研究范围和限制
 
@@ -45,9 +45,19 @@ report='''# 最终收尾逐项验收报告
 '''
 (ROOT/'FINAL_ACCEPTANCE.md').write_text(report)
 # Preservation verification: record all original mismatches, never rewrite old manifest.
-original=json.loads((ROOT/'SHA256SUMS.json').read_text()); mismatches=[]
-for name,h in original.items():
- p=ROOT/name
- if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=h: mismatches.append(name)
-(out/'preservation_check.json').write_text(json.dumps(dict(original_manifest_files=len(original),mismatches=mismatches,note='README.md intentionally extended; originals saved in archives and git. No old simulation data or model modified.'),indent=2))
+manifest=ROOT/'SHA256SUMS.json'
+if manifest.exists():
+ original=json.loads(manifest.read_text()); mismatches=[]
+ for name,h in original.items():
+  p=ROOT/name
+  if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest()!=h: mismatches.append(name)
+ if mismatches: raise ValueError(f'Historical preservation mismatch: {mismatches[:5]}')
+ print('Historical manifest verified:',len(original),'files')
+else:
+ frozen=json.loads((out/'frozen_plan.json').read_text()); mismatches=[]
+ for name,h in {**frozen['sources'],**frozen['models']}.items():
+  p=ROOT/name
+  if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=h: mismatches.append(name)
+ if mismatches: raise ValueError(f'Frozen source/model mismatch: {mismatches[:5]}')
+ print('Frozen source and model hashes verified; historical manifest absent from final package')
 print('primary significant',int((primary.p_holm<.05).sum()),'of',len(primary)); print(model)

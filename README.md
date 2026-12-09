@@ -13,6 +13,8 @@ pip install -r requirements-lock_final.txt
 python -m pytest tests -v
 ```
 
+应有16项测试通过，包括`tests/test_v2.py`的5项第二版回归测试。ZIP中无需`.git`目录；运行新实验时`runtime.json`中的`commit`为`null`，冻结配置、源码和模型哈希仍照常记录。
+
 事务锁使用fcntl，原生Windows需通过WSL运行。依赖锁为原运行环境；Python/操作系统不同可能影响墙钟耗时或产生极小浮点差异。
 
 ## 查看交付结果
@@ -30,6 +32,15 @@ python audit_portable.py
 ```
 
 该适配器仅在计算缓存身份时恢复原记录中的模型目录字符串，实际模型及源码哈希仍从当前解压目录核对。不改动原实验文件、模型或数值。它解决原缓存包含绝对路径导致的跨目录审计不兼容问题。
+
+在独立解压目录复现已有图表与单例运行：
+
+```sh
+python formal.py --mode plot
+python formal.py --mode reproduce
+```
+
+`plot`使用已审计的正式数据生成图表；`reproduce`仅重跑预先指定的`energy_grid/200`单例，不会重新开展1040组大规模实验。`scripts/final_delivery.py`可重新生成验收报告；最终包没有历史`SHA256SUMS.json`时，它会核对`frozen_plan.json`中的源码和模型哈希，不改写正式实验数据。
 
 ## 重新执行正式实验
 

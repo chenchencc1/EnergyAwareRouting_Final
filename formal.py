@@ -48,7 +48,11 @@ def freeze(out,base,plan,seeds):
  p=out/'frozen_plan.json'
  if p.exists() and json.loads(p.read_text())!=freeze: raise ValueError('Frozen plan/source/model changed')
  if not p.exists():
-  p.write_text(json.dumps(freeze,indent=2)); (out/'runtime.json').write_text(json.dumps(dict(python=sys.version,platform=platform.platform(),cpu=platform.processor(),commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()),indent=2))
+  commit=None
+  if (ROOT/'.git').exists():
+   try: commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
+   except (OSError,subprocess.CalledProcessError): pass
+  p.write_text(json.dumps(freeze,indent=2)); (out/'runtime.json').write_text(json.dumps(dict(python=sys.version,platform=platform.platform(),cpu=platform.processor(),commit=commit),indent=2))
  return freeze
 
 if __name__=='__main__':
