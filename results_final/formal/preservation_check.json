@@ -1,0 +1,7 @@
+{
+  "original_manifest_files": 1751,
+  "mismatches": [
+    "README.md"
+  ],
+  "note": "README.md intentionally extended; originals saved in archives and git. No old simulation data or model modified."
+}
