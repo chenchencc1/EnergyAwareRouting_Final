@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting
+collecting ... collected 16 items
+
+tests/test_core.py::test_battery_boundaries PASSED                       [  6%]
+tests/test_core.py::test_network PASSED                                  [ 12%]
+tests/test_core.py::test_fault_and_reproducibility PASSED                [ 18%]
+tests/test_core.py::test_causality PASSED                                [ 25%]
+tests/test_core.py::test_energy PASSED                                   [ 31%]
+tests/test_core.py::test_simulation_extremes PASSED                      [ 37%]
+tests/test_core.py::test_trained_probabilities PASSED                    [ 43%]
+tests/test_final.py::test_physics_default_and_changed PASSED             [ 50%]
+tests/test_final.py::test_fault_axis_and_censor PASSED                   [ 56%]
+tests/test_final.py::test_frozen_routing_equivalence PASSED              [ 62%]
+tests/test_final.py::test_end_to_end_and_transaction PASSED              [ 68%]
+tests/test_v2.py::test_values PASSED                                     [ 75%]
+tests/test_v2.py::test_telemetry_causal PASSED                           [ 81%]
+tests/test_v2.py::test_routes PASSED                                     [ 87%]
+tests/test_v2.py::test_v2_audit_rejects_missing_and_corrupt PASSED       [ 93%]
+tests/test_v2.py::test_value_does_not_mutate_and_weights PASSED          [100%]
+
+============================== 16 passed in 2.63s ==============================

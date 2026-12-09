@@ -1,0 +1,10 @@
+/Users/cc/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/93/zlj5s5g551s392mw236mw4280000gn/T/matplotlib-bd9rv8we because there was an issue with the default path (/Users/cc/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/cc/.cache/fontconfig
+	/Users/cc/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting/src/reporting_final.py:34: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout(); plt.savefig(figs/(name+'.png'),dpi=180); plt.savefig(figs/(name+'.pdf')); plt.close(); registry.append(dict(figure=name,source=source,function=function,config_hash=__import__('hashlib').sha256((out/'frozen_plan.json').read_bytes()).hexdigest(),sample_size=len(plan['seeds'])))
