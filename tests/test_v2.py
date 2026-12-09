@@ -1,4 +1,4 @@
-"""Second-stage regression tests retained in the final delivery."""
+"""Second-stage behavior regression checks for the final delivery."""
 import json
 
 import numpy as np
