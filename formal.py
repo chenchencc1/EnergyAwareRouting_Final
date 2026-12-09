@@ -67,10 +67,7 @@ if __name__=='__main__':
   from audit_final import audit
   result=audit(out); print(result); sys.exit(0 if result['passed'] else 1)
  elif a.mode=='plot':
-  from src.reporting_final import report
-  report(out)
-  from scripts.diagram_layout_final import run as layout_diagrams
-  layout_diagrams(out)
+  subprocess.run([sys.executable,str(ROOT/'scripts/plot_paper.py'),'--source',str(out)],check=True)
  elif a.mode=='prediction':
   from scripts.prediction_final import run
   run(out)

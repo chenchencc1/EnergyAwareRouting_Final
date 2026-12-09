@@ -21,7 +21,7 @@ python -m pytest tests -v
 
 FINAL_ACCEPTANCE.md：逐项验收与实际结论。
 results_final/formal/tables：all_runs、summary_ci95、paired_differences、primary_holm。
-results_final/formal/figures：PNG/PDF图表；figure_manifest.csv提供来源。
+results_final/paper_figures：21组正式论文图、14方法完整补充图及数据清单；旧43组图片归档于archives/plotting_v1。
 results_final/formal/<条件>/<种子>：环境、逐周期轨迹、指标、完成标志。
 checkpoints：六组原模型、归一化及训练记录。
 
@@ -57,3 +57,20 @@ python formal.py --mode plot --out results_final/reproduced
 算法与参数固定在configs/final.yaml，正式种子200—219；程序不会训练模型。完整物理假设、故障时轴、删失定义与检验家族见FINAL_RUN_GUIDE.md。该文件为历史运行说明，本页的跨目录审计方式及新输出目录命令优先。
 
 交付结果表明GRU相对EWMA有收益，但能源感知新版12项主比较经Holm校正均未达到显著水平，不可宣称全面最优。全部数据为合成模型仿真，不是电网现场实测。
+
+
+## 论文绘图系统
+
+```sh
+python scripts/plot_paper.py
+# 等价入口：python formal.py --mode plot
+# 指定本机合法字体：python scripts/plot_paper.py --font /绝对路径/字体文件.ttf
+```
+
+字体按用户确认采用Apple Songti SC（简体中文、Regular）；默认读取macOS系统字体，显式选择TTC中的简体常规字形。可通过PAPER_FONT指定路径；字体不随仓库分发。字体缺失、名称不符或缺少字形时会报错，禁止静默回退。Linux或Windows须指定本机合法的Songti SC或SimSun字体文件。
+
+输出目录为results_final/paper_figures，包含Fig3-01至Fig3-05、Fig4-01至Fig4-16，PNG为600 DPI，PDF嵌入字体，每图配套CSV；完整14方法对照以Supp命名。原始来源、筛选、统计定义、绘图函数、文件哈希与论文位置记录在figure_manifest.csv。input_hashes.json及acceptance.json记录只读验证，绘图验收报告见PLOTTING_ACCEPTANCE.md。
+
+所有实验图读取现有正式数据，均值和置信区间不重新写入原统计表。恢复图保留右删失，使用统一随访上限的限制平均恢复等待周期（RMST）及固定种子的500次自助法95%区间；这只是新的绘图派生数据，不替换正式统计。单种子图明确场景与种子，不能解释为20种子平均。完整对照包括不利结果；原12项主比较Holm结论保持不变。
+
+旧图、旧绘图代码和清单归档在archives/plotting_v1；冻结源码中的旧绘图实现保留原字节以兼容历史审计，已退出主运行流程。统计计算拆分至scripts/statistics_final.py，新绘图不触发统计重算。该模块的5张输出表已在临时目录与原结果核对一致。
