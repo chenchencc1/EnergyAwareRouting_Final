@@ -4,11 +4,13 @@ import numpy as np
 import pandas as pd
 from scipy.stats import t,ttest_1samp
 
-def report(out):
+def report(out,destination=None):
+ from scripts.submission_support import ROOT,independent
+ destination=independent(destination or ROOT/'reproduced/statistics')
  out=Path(out)
  audit=json.loads((out/'audit_final.json').read_text())
  if not audit['passed']: raise ValueError('Audit must pass before publishing statistics')
- plan=json.loads((out/'frozen_plan.json').read_text()); tables=out/'tables'; tables.mkdir(exist_ok=True)
+ plan=json.loads((out/'frozen_plan.json').read_text()); tables=Path(destination or out)/'tables'; tables.mkdir(parents=True,exist_ok=True)
  f=pd.concat([pd.read_csv(out/c['id']/str(seed)/'metrics.csv') for c in plan['cases'] for seed in plan['seeds']],ignore_index=True); f.to_csv(tables/'all_runs.csv',index=False)
  metrics=[x for x in f.columns if x not in ['case','seed','method']]; summary=[]; paired=[]
  for (case,method),g in f.groupby(['case','method']):
@@ -27,3 +29,11 @@ def report(out):
  order=primary.p_raw.sort_values().index; adjusted=np.maximum.accumulate([(len(order)-i)*primary.loc[index,'p_raw'] for i,index in enumerate(order)])
  primary.loc[order,'p_holm']=np.minimum(adjusted,1); primary['reject_005']=primary.p_holm<.05; primary.to_csv(tables/'primary_holm.csv',index=False)
  recovery=f[f.case.str.startswith('recovery_')].groupby(['case','method']).agg(n=('seed','count'),observed=('recovery_observed','sum'),censored=('recovery_censored','sum'),restricted_observed_periods=('recovery_periods','mean')); recovery['recovery_rate']=recovery.observed/recovery.n; recovery.to_csv(tables/'recovery_censoring.csv')
+
+if __name__=='__main__':
+ import argparse,sys
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ from scripts.submission_support import ROOT,OFFICIAL,independent
+ p=argparse.ArgumentParser(description='从已通过审计的逐运行指标独立计算全部5张统计表')
+ p.add_argument('--source',type=Path,default=OFFICIAL); p.add_argument('--out',type=Path,default=ROOT/'reproduced/statistics'); a=p.parse_args()
+ report(a.source,independent(a.out)); print('STATISTICS',a.out/'tables')

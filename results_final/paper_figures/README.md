@@ -1,7 +1,11 @@
-# 论文图片运行与复现指南
+# 唯一正式论文图片
 
-运行：`python scripts/plot_paper.py`。可通过`--font`或`PAPER_FONT`指定本机合法字体路径。用户确认采用Apple Songti SC简体常规字形；字体文件不随项目分发。缺失字体或字形会报错，禁止静默回退。
+本目录图片直接来自用户指定的最终ZIP，按原始字节保存。figures中21张正文、12张补充图均含PNG/PDF；600 DPI，正式字体为文鼎简报宋（AR PL SungtiL GB）。未提供Word文件，已验证正文PNG与指定ZIP完全一致，没有额外声称比对Word内嵌资源。
 
-Fig3-01至Fig3-05、Fig4-01至Fig4-16为21张正式图片；Supp为完整14方法补充图。每图有600 DPI PNG、嵌入字体PDF及绘图数据CSV。版心宽度16.51 cm。表中置信区间为20种子双侧95% t区间；恢复图采用保留删失的限制平均恢复等待周期及固定随机种子的自助法区间。单种子图在清单中明确标明，训练损失使用原模型历史。
+4张静态图：Fig3-01系统架构（configs/final.yaml与仿真逻辑）；Fig3-02实际20节点、种子200的拓扑边表与候选路径；Fig3-04原GRU结构；Fig3-05冻结能源价值、滞后SOC和动态权重机制。它们不通过实验绘图脚本重画。
 
-figure_manifest.csv记录原始文件、选择条件、统计方式、绘图函数、来源及输出哈希；acceptance.json为字体、裁切和输入哈希核对记录。所有统计结果只读，绘图数据CSV为派生副本。配对区间不作多重校正，主检验结论使用原primary_holm.csv，不因图形区间改变显著性结论。12项主比较均未显著，不能据此宣称全面最优。
+其余17张正文实验图与12张补充图由scripts/plot_paper.py重绘。所有数据由scripts/prepare_plot_data.py从正式数据自动提取。data/ideal_replay.csv沿用附件文件名，但集成后的提取器直接读取正式Ideal轨迹，全部2016个周期已与附件逐点核对，不再执行另一套储能公式。
+
+复现：在项目根目录运行`python scripts/reproduce_project.py --mode quick --out reproduced/quick`。重绘支持本机Apple Songti SC或SimSun，允许字体排版差异，实验数据必须通过一致性核对。正式目录不作为重绘输出。
+
+figure_manifest.csv为33图清单；data_sources.csv记录21份CSV来源与哈希。附件原代码、要求及验收说明的原始内容/哈希记录于delivery_checks/attachment_provenance.json，当前项目实际验收见FINAL_ACCEPTANCE.md及delivery_checks。

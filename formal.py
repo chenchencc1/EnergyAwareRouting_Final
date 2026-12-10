@@ -56,19 +56,32 @@ def freeze(out,base,plan,seeds):
  return freeze
 
 if __name__=='__main__':
- p=argparse.ArgumentParser(); p.add_argument('--mode',choices=['run','audit','plot','reproduce','prediction'],required=True); p.add_argument('--config',default='configs/final.yaml'); p.add_argument('--out',default='results_final/formal'); p.add_argument('--workers',type=int,default=3); a=p.parse_args()
- out=ROOT/a.out; base=yaml.safe_load((ROOT/a.config).read_text())
+ p=argparse.ArgumentParser(); p.add_argument('--mode',choices=['run','audit','stats','prepare','plot','check','reproduce','prediction'],required=True); p.add_argument('--config',default='configs/final.yaml'); p.add_argument('--out',default='reproduced/full/formal'); p.add_argument('--paper-out',default='reproduced/quick/paper_figures'); p.add_argument('--workers',type=int,default=3); p.add_argument('--font'); a=p.parse_args()
+ from scripts.submission_support import independent
+ out=(ROOT/a.out).resolve(); paper=(ROOT/a.paper_out).resolve(); base=yaml.safe_load((ROOT/a.config).read_text())
  if a.mode=='run':
-  plan=cases(); freeze(out,base,plan,list(range(200,220)))
+  independent(out); plan=cases(); freeze(out,base,plan,list(range(200,220)))
   jobs=[(str(out),config_for(base,c),c,s) for c in plan for s in range(200,220)]
   with ProcessPoolExecutor(max_workers=a.workers) as pool:
    for i,f in enumerate(as_completed([pool.submit(task,x) for x in jobs])): print(i+1,len(jobs),f.result(),flush=True)
  elif a.mode=='audit':
-  from audit_final import audit
-  result=audit(out); print(result); sys.exit(0 if result['passed'] else 1)
+  from audit_portable import run
+  target=ROOT/'reproduced/checks/audit.json' if out.is_relative_to(ROOT/'results_final') else out/'audit_final.json'
+  result=run(out,target); print(result); sys.exit(0 if result['passed'] else 1)
+ elif a.mode=='stats':
+  from scripts.statistics_final import report
+  report(out,independent(out))
+ elif a.mode=='prepare':
+  from scripts.prepare_plot_data import prepare
+  prepare(out,paper/'data')
  elif a.mode=='plot':
-  subprocess.run([sys.executable,str(ROOT/'scripts/plot_paper.py'),'--source',str(out)],check=True)
+  from scripts.reproduce_project import render
+  render(out,paper,a.font,verify_reference=out==ROOT/'results_final/formal')
+ elif a.mode=='check':
+  from scripts.check_paper import check
+  check(paper,ROOT/'reproduced/checks/paper.json')
  elif a.mode=='prediction':
+  independent(out)
   from scripts.prediction_final import run
   run(out)
  elif a.mode=='reproduce':

@@ -1,0 +1,268 @@
+{
+  "passed": true,
+  "tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-10
+  },
+  "ideal": "All 2016 periods compared with original Ideal records",
+  "files": [
+    {
+      "file": "Supp-k.csv",
+      "rows": 42,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "ee120699a3d5d50bfe11c25db5fb42364be5474a925d99fc283bcaa8902f317b"
+    },
+    {
+      "file": "Supp-window.csv",
+      "rows": 56,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "186101ded81bfed151bf1166e21490d57c33ae81a4333495ef3d1a4fb0bfc8da"
+    },
+    {
+      "file": "Supp-hidden.csv",
+      "rows": 42,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "1e8eb5a4ce066aa3b2bfc85d97e001d32dca3c51727f04e8347f6739f1a75ee4"
+    },
+    {
+      "file": "Supp-capacity.csv",
+      "rows": 42,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "321deb0f716d8e654bad8b04ae706e7df64463cf8141bfc88d134e5895ef7edb"
+    },
+    {
+      "file": "Supp-fallback.csv",
+      "rows": 28,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "059742b95050222cbcca4f2f8d0f1b006b82e7dff795e072d9b7f1675b8160f9"
+    },
+    {
+      "file": "Supp-fault-ENS.csv",
+      "rows": 70,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "54cab029aa4c8c3f142125f409f1af1dedc3c85d6f1f83323073be0281c9d308"
+    },
+    {
+      "file": "Supp-fault-ontime.csv",
+      "rows": 70,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "394d52a83a5701865609ed0a349b382373a9906c9c5105703299688561003fcc"
+    },
+    {
+      "file": "Supp-energy.csv",
+      "rows": 84,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "6d62b911c1be3dec7be13500cee291ddb74ba6da338efc65cfd3c3d5b2742d5e"
+    },
+    {
+      "file": "Supp-ablation.csv",
+      "rows": 14,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "c18c71c3ccfc224baf03ab19f2c90410ba74068e4432b22c5f3801628e6e4f6a"
+    },
+    {
+      "file": "Supp-environment.csv",
+      "rows": 56,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "22d69af3a1b3eb92102887eb64ccfe0b7717f938a1e240517b84b896f7cb736e"
+    },
+    {
+      "file": "Supp-nodes.csv",
+      "rows": 112,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "3ad907beb32adb066d5ffd06cdfa9ad917764c65189f747e1ab72281a83d8458"
+    },
+    {
+      "file": "Fig4-11.csv",
+      "rows": 48,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/summary_ci95.csv": "beda23c759c6b08574ece4dde19264f0e0dd168839faa28a60d79ff364c066fe"
+      },
+      "csv_sha256": "9390497db1315c1e7516cd470c72fb7ba7bdf89f37a53dde8aa6afd5b84667e4"
+    },
+    {
+      "file": "Fig4-10.csv",
+      "rows": 12,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/paired_differences.csv",
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/primary_holm.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/paired_differences.csv": "e2e77a6f90b9ef487828f87cd7cf3f2eb94878794d8b276fe0f1c63420deaa06",
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/primary_holm.csv": "d648f0ec44522759eb25a5e86ff84b1b635bf3c314cc2554f946e8bedc40841d"
+      },
+      "csv_sha256": "e9fa77ae0baf6f423ddb7fe97e4f3c222be53985a7187d966ca8bc72b05d6f32"
+    },
+    {
+      "file": "Fig4-01.csv",
+      "rows": 60,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/checkpoints/w10_h32/history.json"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/checkpoints/w10_h32/history.json": "aa9cbb4a1571d0474d4f924d797c49cc22e046652b1a3f002b18a7ab40afa0d9"
+      },
+      "csv_sha256": "64c3fea816db8e5adb2c20ce99c72eac5f354489dc18e9e38810d8d14b351221"
+    },
+    {
+      "file": "Fig4-02.csv",
+      "rows": 15,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/prediction/metrics.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/prediction/metrics.csv": "60d7b70e18ae86224a80bb92b395564c582471772686157014e43864c7fdf62e"
+      },
+      "csv_sha256": "de6dea455a2c3b9fb95ec0b109a820fbfef78e76f5d5b2fee7ab9b97e20149aa"
+    },
+    {
+      "file": "Fig4-03.csv",
+      "rows": 10,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/prediction/metrics.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/prediction/metrics.csv": "60d7b70e18ae86224a80bb92b395564c582471772686157014e43864c7fdf62e"
+      },
+      "csv_sha256": "cc5cff966115557611b393540dafaf24526ec778aab9b252a71969e0a4db90f6"
+    },
+    {
+      "file": "Fig4-04.csv",
+      "rows": 150,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/prediction/trace.npz"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/prediction/trace.npz": "ac85e6bea061c576e2af6dfaa7f7b9ceb43ac9822f78efd37ec54dabb9a3cb3a"
+      },
+      "csv_sha256": "839045dc03bebd4d7f586cbd1f57272c9232b4e02312b92ff41b7270a9c4469f"
+    },
+    {
+      "file": "Fig3-03.csv",
+      "rows": 2016,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/fault_0.2/200/environment.npz",
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/fault_0.2/200/manifest.json"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/fault_0.2/200/environment.npz": "f7474c603337dc2f35a55053eea0b5243c6fd332c816758907e9af7b8321397c",
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/fault_0.2/200/manifest.json": "8327d39a3ac61c1c5ac7178229d046279976e7a5340739b36da2c221840cf080"
+      },
+      "csv_sha256": "b0d6aa68eeab3983a993c1727ade36cee7cf359dacf63ad5b869d1631a31c0f9"
+    },
+    {
+      "file": "Fig4-08.csv",
+      "rows": 8064,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/energy_pv_stress/200/timeseries.csv.gz"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/energy_pv_stress/200/timeseries.csv.gz": "f0a90d419472f386027ddb64e026b9d2161f6bcb7e2fbe64a672fe6d683047f5"
+      },
+      "csv_sha256": "693e36d5cf299b09ed65bee93f92618421adde11f3711d056a00f5ca73432e71"
+    },
+    {
+      "file": "ideal_replay.csv",
+      "rows": 2016,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/energy_pv_stress/200/timeseries.csv.gz"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/energy_pv_stress/200/timeseries.csv.gz": "f0a90d419472f386027ddb64e026b9d2161f6bcb7e2fbe64a672fe6d683047f5"
+      },
+      "csv_sha256": "cff205cd4476d9a968143dbbfd6a9948d1a46fd36ad309bdeb70124858d639e2"
+    },
+    {
+      "file": "Supp-recovery.csv",
+      "rows": 56,
+      "reference_equal": true,
+      "source_files": [
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/all_runs.csv",
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/recovery_censoring.csv"
+      ],
+      "source_hashes": {
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/all_runs.csv": "a2e9489d943f487bf4e00c0a9e98eceb69dd71945ac1fc47cf95b468fef274a6",
+        "/Users/cc/Documents/Codex/2026-12-03/wan/outputs/EnergyAwareRouting_Final/results_final/formal/tables/recovery_censoring.csv": "25a8405122ceeb3e76959db584a13557c1c0ce053daf4dfdb0d071a0d043a518"
+      },
+      "csv_sha256": "1e61ca1d47eea9a2290c249f92d9a9dabaf2444b85da7d74e3c056546d596f13"
+    }
+  ]
+}

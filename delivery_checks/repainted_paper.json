@@ -1,0 +1,537 @@
+{
+  "passed": true,
+  "body_figures": 21,
+  "supplements": 12,
+  "experimental_figures": 29,
+  "static_figures": 4,
+  "figures": [
+    {
+      "figure": "Fig3-01",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3240
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "19f0db77329276c1b29b1cd5dee80f3ad7083b482fbb9e20e91aa5621a960a58",
+      "pdf_sha256": "c4b08e56742161eaf8c43698ef1506e68ebb4aa55b3ab0d3174eb7e76cb87f20"
+    },
+    {
+      "figure": "Fig3-02",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2940
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "1e3dd8b99180abaefda91f58862c8811aa9777c34ccd114920f1b08a09582d52",
+      "pdf_sha256": "cfe8e257c476543ecf3c6563e04ce86650a85127ce8f3831f29a4fef42895383"
+    },
+    {
+      "figure": "Fig3-03",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2880
+      ],
+      "pdf_fonts": [
+        "GYSRTP+STSongti-SC-Regular"
+      ],
+      "png_sha256": "cc9b77240287f5144df3ba10d6d9db086394aaa175d916db268ecae03d772cb0",
+      "pdf_sha256": "afbc510dafe06b539d365649769ceef8df929246a6d823d8f1e11875c87fe2f3"
+    },
+    {
+      "figure": "Fig3-04",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "54fc3eaa2840541f6ca9bc56b17983dfed69b6a092f2d608540bbcfd768312a3",
+      "pdf_sha256": "20e08fabc43c085306c1cddabac5f9323a7b77631d11c78dc12158698a8447a0"
+    },
+    {
+      "figure": "Fig3-05",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2940
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "9df81a2bbc70722013b3d05f2b3b9f77b5b34a01890f7120a2c157a8e6ee65c2",
+      "pdf_sha256": "902a13705e965a5dd0e0807417cc413814f3ccca7ad4196a8d108c40609c51a1"
+    },
+    {
+      "figure": "Fig4-01",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2070
+      ],
+      "pdf_fonts": [
+        "DWNGLB+STSongti-SC-Regular"
+      ],
+      "png_sha256": "99fd6174fc4a07736ee4cede9c5be00f0837bd7c431e1ddd460c6762eaa6fdd4",
+      "pdf_sha256": "0112700630f9bec82c52bb63945ace72a88666828a44cb9003d501234b845c9c"
+    },
+    {
+      "figure": "Fig4-02",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2160
+      ],
+      "pdf_fonts": [
+        "DNUVGT+STSongti-SC-Regular"
+      ],
+      "png_sha256": "7324937832086af1cf50cbd5b79282076d56cefbcd01962c4a440cb1deb9fef7",
+      "pdf_sha256": "7c4abdfd608c30312129a4d4e64cc22756ac700a79b461fd56ea327e1bd95014"
+    },
+    {
+      "figure": "Fig4-03",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2160
+      ],
+      "pdf_fonts": [
+        "BJLHYI+STSongti-SC-Regular"
+      ],
+      "png_sha256": "76a032d13f19d6635d90269f143616326700fb9a353b7cc5ac54b47054809455",
+      "pdf_sha256": "dc150c0f5b341642a9122adad39927b56655a2bb8d50a4bdfcb1db2fac8fa914"
+    },
+    {
+      "figure": "Fig4-04",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2340
+      ],
+      "pdf_fonts": [
+        "CKZVEU+STSongti-SC-Regular"
+      ],
+      "png_sha256": "24d9a4bc47aa03a150ee1929dca391c39958abc7ee97d8ae2d0a139163b0b322",
+      "pdf_sha256": "84636a66ead53c107a3cf2fbf2f69ee4b4347fcc2f4f234842f5a28f5b061e9a"
+    },
+    {
+      "figure": "Fig4-05",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "DGACTF+STSongti-SC-Regular"
+      ],
+      "png_sha256": "20043b4f6fe5d781b9670bde2911c462f2bbcff3d1545562a30bded4dc5de334",
+      "pdf_sha256": "060dd0188487dd808a120b4da36d8beae5940ed784fb20d064dea09a39d0a002"
+    },
+    {
+      "figure": "Fig4-06",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "FLNVMS+STSongti-SC-Regular"
+      ],
+      "png_sha256": "3ee5f7c445115e19c88aea0b26d726df0d3b5697bf8343a317cdbd0fc0d9efd3",
+      "pdf_sha256": "e447f0b814ffd3ab4f7c44da4e40c89073f8ec183706462a5f6b3914714f4ed5"
+    },
+    {
+      "figure": "Fig4-07",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "FERVEH+STSongti-SC-Regular"
+      ],
+      "png_sha256": "d717c05704c1a7101a39eb820a4f073624897da6e946848a2892516c73c316e5",
+      "pdf_sha256": "9af2173a5f3ee38bac80a348c71b4c9a1ee687b7b76d1919f908b7bddbe83a2c"
+    },
+    {
+      "figure": "Fig4-08",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        4020
+      ],
+      "pdf_fonts": [
+        "HEDSSJ+STSongti-SC-Regular"
+      ],
+      "png_sha256": "a00e912cb80305bfbe6a331336d4d4a5b987655adde8db3eea711eae1803f65c",
+      "pdf_sha256": "39551b2a620585effce1dbf1be31a088eb11d0b910bd126da01c0a4e26b23a50"
+    },
+    {
+      "figure": "Fig4-09",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "GSHBQZ+STSongti-SC-Regular"
+      ],
+      "png_sha256": "83eb5ae6b8131a30e3a74ce0f602824a1de6137d839dd7612cb87d9927e14231",
+      "pdf_sha256": "28556c29b21ab0579deb33e44b0d4f0749c6257a57ec66d2227c349e15e10f53"
+    },
+    {
+      "figure": "Fig4-10",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2280
+      ],
+      "pdf_fonts": [
+        "EZDQXR+STSongti-SC-Regular"
+      ],
+      "png_sha256": "0893aff25b10f854a50558fdfb33d0b242ac531994e3a31f3d27435770ee586f",
+      "pdf_sha256": "5dc7fb36a683b4fef80f044eff81344038b23b26b09de9b4047dc18c8a5c0e99"
+    },
+    {
+      "figure": "Fig4-11",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3840
+      ],
+      "pdf_fonts": [
+        "HHOMAK+STSongti-SC-Regular"
+      ],
+      "png_sha256": "0ecec9f8c01d35ed33691d20e8fb49c58e42be52347ee13363b9409664029302",
+      "pdf_sha256": "5ac9e81757e1267de740fd0b20f6713d2136ce895b0dabb6abc677f9c2b2ef54"
+    },
+    {
+      "figure": "Fig4-12",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2340
+      ],
+      "pdf_fonts": [
+        "FEANAP+STSongti-SC-Regular"
+      ],
+      "png_sha256": "0754486c4df1d7c781fee456338e97802309ad4ab533072a69ff3c6de352a5c9",
+      "pdf_sha256": "bb3fc9aa555dbbe2423117e75db19356c3a2264edc90f4a0b6f1a16fa616fafe"
+    },
+    {
+      "figure": "Fig4-13",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3780
+      ],
+      "pdf_fonts": [
+        "BATUXA+STSongti-SC-Regular"
+      ],
+      "png_sha256": "9f11747df0ed2369da15b904289e672d9d6af8957beea627d873784a1dc5c3b0",
+      "pdf_sha256": "1cf6120cba524c2c32e219ea7415c0a08200fb186a8914bebb4a99af1f7fdd77"
+    },
+    {
+      "figure": "Fig4-14",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3360
+      ],
+      "pdf_fonts": [
+        "ENRHQB+STSongti-SC-Regular"
+      ],
+      "png_sha256": "7bd0164b0e0975ee8e060e8804e1757dd5faa7bce1b0291b4fdbc10f9c4be0a4",
+      "pdf_sha256": "4813d14f432bdd254452846e716c33421cd237ad8890b95df8fb4273dfb141ff"
+    },
+    {
+      "figure": "Fig4-15",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "HJCHOP+STSongti-SC-Regular"
+      ],
+      "png_sha256": "a9f7257a6ba4d0fa74c5ef6981bc13ebf1aa6ff4074adc24bd688278a310c7bd",
+      "pdf_sha256": "cb36dc01e4015ffbdc13b88ab494713d08e13064c97ae2ed7b283bcece56e3c9"
+    },
+    {
+      "figure": "Fig4-16",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3600
+      ],
+      "pdf_fonts": [
+        "CAKSUB+STSongti-SC-Regular"
+      ],
+      "png_sha256": "7a0b7203aa9fb6710f0bba60117f5197348699f9efe38cf8a5b68af3b3809c27",
+      "pdf_sha256": "514daf24bdcc80c840b8bc7ddfcc2336dcdeb3eef05a75bbc020085c5e361efc"
+    },
+    {
+      "figure": "Supp-fault-ontime",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "CZYBUO+STSongti-SC-Regular"
+      ],
+      "png_sha256": "32e36a647327fadb66618ec177f38e95058f1f1610d41e564f6713329ff0afd5",
+      "pdf_sha256": "2517710eac8715fad7fec3e677d93ed1712d343f1eb24b538e2e6624d47ec829"
+    },
+    {
+      "figure": "Supp-fault-ENS",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "FSPDOE+STSongti-SC-Regular"
+      ],
+      "png_sha256": "d04381390f692e53ce164fe8a2c7c1a71ea10bbf18803cca275b1752ead7bb9f",
+      "pdf_sha256": "58c0be7c8352d030d4f405db0d2660e578d62ec80fa36e323dae3ff5695611fa"
+    },
+    {
+      "figure": "Supp-energy",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "HCCPSP+STSongti-SC-Regular"
+      ],
+      "png_sha256": "4c38cc44999137e979d1bb4bb422e0f6e27b1d6fc4cd4fdb7a5ed82d26ee4b08",
+      "pdf_sha256": "5fccc5a91eb6c40e4db28da829fbdee1e4b241fbe38d856532de758264b519f2"
+    },
+    {
+      "figure": "Supp-ablation",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "CEBDYQ+STSongti-SC-Regular"
+      ],
+      "png_sha256": "55542d1a625cda61b66625fe83744f9a4158a7eeefd810a95defe05b14b36e82",
+      "pdf_sha256": "bc72b5be7db5a893797ec18486391278607d04f024853cb210d4e28e953231cc"
+    },
+    {
+      "figure": "Supp-fallback",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "DGBPDR+STSongti-SC-Regular"
+      ],
+      "png_sha256": "e3591dcd4cfb330521c73eada9fee8beb122be05b61fbf064cd7c7fffe9abba8",
+      "pdf_sha256": "1efe50ec2274230b7899e2e60a463275b28d2002733e200964de63597f7f43cc"
+    },
+    {
+      "figure": "Supp-nodes",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3780
+      ],
+      "pdf_fonts": [
+        "OJADSR+STSongti-SC-Regular"
+      ],
+      "png_sha256": "0087e34560f5b74d26f1007edc2b0b0a38a79a5f2a8f44f5b84e38ae7abd200c",
+      "pdf_sha256": "50091c9c7cb6e953c3d52275838c6aafbfd4fb51a2fb6f155bb0411ced9523d4"
+    },
+    {
+      "figure": "Supp-environment",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3600
+      ],
+      "pdf_fonts": [
+        "BYFNTJ+STSongti-SC-Regular"
+      ],
+      "png_sha256": "91d03b46d62000ad77a74ce1640edc19b76fb6ce13d46d867e79b69ebc6f0c93",
+      "pdf_sha256": "178209af8ba66360b0111564d04cb0d5697ec74ca9e9e446fc3936ca06bbba66"
+    },
+    {
+      "figure": "Supp-k",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BYNRII+STSongti-SC-Regular"
+      ],
+      "png_sha256": "b658358e2f24b904a876ccb542b595602757de187a472df406e2480771d829c5",
+      "pdf_sha256": "94a1cfb20ec0e6ee3e1105be1ed223e97fe96f9e0326e2cb0ad729df9319384a"
+    },
+    {
+      "figure": "Supp-window",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "FFDIVB+STSongti-SC-Regular"
+      ],
+      "png_sha256": "b5dc4f296002afe39f29ec581bace6b183a75a88d69cc99817b4f80a7eebfd1d",
+      "pdf_sha256": "ac063d6c1341dc26e516b1e78fad3dc328512b2ba0424aafb6844527d676cb84"
+    },
+    {
+      "figure": "Supp-hidden",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "ECNJFH+STSongti-SC-Regular"
+      ],
+      "png_sha256": "e0026cc0bf8b7cee373e8b549b4fff4f9dfba1d6dbb09eeff0fc1ff87b52f3ce",
+      "pdf_sha256": "79b144104bbd4d2e78869826afff311f390ab2e9c479c44ba62a816136e11ee4"
+    },
+    {
+      "figure": "Supp-capacity",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "CEPBNZ+STSongti-SC-Regular"
+      ],
+      "png_sha256": "873f9869915598f74418f5e6cbc26949fb839ecbba0f8f1cf1adb017d8b061a0",
+      "pdf_sha256": "54300575efad1010c5d48d82e579c97174cea7b98d39e95492c007b21f7efd7b"
+    },
+    {
+      "figure": "Supp-recovery",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2340
+      ],
+      "pdf_fonts": [
+        "BVWJSF+STSongti-SC-Regular"
+      ],
+      "png_sha256": "86c305fa8ddcf62148ffe538289740396fbe81eb98ae16206920219afc0a96e3",
+      "pdf_sha256": "95251a42b5b370d3405bb8922e1b91dad6c5eb535312d7fa642ab4fd9f78ac41"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "source_contains_tables": false,
+  "source_metrics_files": 1040,
+  "output_tables": 5,
+  "all_tables_equal": true
+}

@@ -1,0 +1,537 @@
+{
+  "passed": true,
+  "body_figures": 21,
+  "supplements": 12,
+  "experimental_figures": 29,
+  "static_figures": 4,
+  "figures": [
+    {
+      "figure": "Fig3-01",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3240
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "19f0db77329276c1b29b1cd5dee80f3ad7083b482fbb9e20e91aa5621a960a58",
+      "pdf_sha256": "c4b08e56742161eaf8c43698ef1506e68ebb4aa55b3ab0d3174eb7e76cb87f20"
+    },
+    {
+      "figure": "Fig3-02",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2940
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "1e3dd8b99180abaefda91f58862c8811aa9777c34ccd114920f1b08a09582d52",
+      "pdf_sha256": "cfe8e257c476543ecf3c6563e04ce86650a85127ce8f3831f29a4fef42895383"
+    },
+    {
+      "figure": "Fig3-03",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2880
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "41c638380e596cf040e18925ce678a48806b7a378f17020c9f241746349fa240",
+      "pdf_sha256": "241a1420a678a30f2d8544838ffcdfbd7e04347e5ec7287a1a9e0d46f59be6c4"
+    },
+    {
+      "figure": "Fig3-04",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "54fc3eaa2840541f6ca9bc56b17983dfed69b6a092f2d608540bbcfd768312a3",
+      "pdf_sha256": "20e08fabc43c085306c1cddabac5f9323a7b77631d11c78dc12158698a8447a0"
+    },
+    {
+      "figure": "Fig3-05",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2940
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "9df81a2bbc70722013b3d05f2b3b9f77b5b34a01890f7120a2c157a8e6ee65c2",
+      "pdf_sha256": "902a13705e965a5dd0e0807417cc413814f3ccca7ad4196a8d108c40609c51a1"
+    },
+    {
+      "figure": "Fig4-01",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2070
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "2b52a23a77fdcd1bceb3747fc9336c4f2e3dfc7e90e3ea47527604b24202dbfb",
+      "pdf_sha256": "51674498dd2b1478fddcf1fe28bc5b3b44edc473e90cd1b904ee4904ff28dd26"
+    },
+    {
+      "figure": "Fig4-02",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2160
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "97e0ac1bcacf832d04286cd1e5b0b0163c49123f312108359f5cc9fdbe95c5d1",
+      "pdf_sha256": "7e5b957c2d51ce889016e1be815e76fa43896753271dc33125600aeb0b32b66a"
+    },
+    {
+      "figure": "Fig4-03",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2160
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "7d667e80c3d33359a609ab4f8604e88f2d7b6fb8a71d613f07dd288ff4a35deb",
+      "pdf_sha256": "8f4b6b3b910909584100c9ebdf2f6e801eb0acc49ab0150161f7930c0ecf4d81"
+    },
+    {
+      "figure": "Fig4-04",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2340
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "e65c701cc116d68573c2bed49f7659d1b2626c43b4d7a443b8c15e999c2759e2",
+      "pdf_sha256": "75094e28fc3484986105def6f148d2602a55e0afa9240dafb057ef5ab0ca4eb9"
+    },
+    {
+      "figure": "Fig4-05",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "e7cd82cc8b53fc81d3b7ddeca012ea775a30b0291203e2915ad6a8e8901cafe9",
+      "pdf_sha256": "970db9c2a54873f61f0805173803c47451cd32161a6c0b0fe0846edd51ad5727"
+    },
+    {
+      "figure": "Fig4-06",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "421a81c3e060e21cb2daf12c137433b5ee8f4ccd1c9733dd29d887857ddaf5c8",
+      "pdf_sha256": "8149b52f452d44747462956a067b32181dfdf4fff41e7348529cbbfa83f54e0b"
+    },
+    {
+      "figure": "Fig4-07",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "f6dc03dd04cc112a00cb1ae1f168d72f9d9c4ecc34006c35a00e190fa5a362d6",
+      "pdf_sha256": "9e5f622732f42eb326828b5ac6196ea0fc100e622d1fcbdbaf4565ce86b40012"
+    },
+    {
+      "figure": "Fig4-08",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        4020
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "7a7ba263a66e8d4178e89b5beb1f7fcef8bee864842490387f7573fc3bdb93bf",
+      "pdf_sha256": "d0061c7cd920ffaa36bda847b0f6d5f4aa03fc2ecbb8d032f9c830f369f7efa6"
+    },
+    {
+      "figure": "Fig4-09",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "7d9cf7fb6b9d72a9619a0dde9b5f41497175d2a6bcd0a0336995d547e1b48a7f",
+      "pdf_sha256": "1bdab5d33765f61abb4b65e81874d03ea3a7a94428e62a3b7a722691443ac795"
+    },
+    {
+      "figure": "Fig4-10",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2280
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "a5e4c7f200d87d69ce1b0b1cefe95709ea68203c2337923e6ebaa1d99afe27d1",
+      "pdf_sha256": "e39c1cfb8c4489bba812b31c45481039cf7d6675445782c8bf0ec83cbf368c6a"
+    },
+    {
+      "figure": "Fig4-11",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3840
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "f7e2f823a41e9db7ab8b00bd783d805ca3fea9427e22c3ba9f6ab13ef8dfb642",
+      "pdf_sha256": "7e10f18404a1b24ee3780cbe8092cf21bac4ee22520f9f6442b44196fdb82f29"
+    },
+    {
+      "figure": "Fig4-12",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2340
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "6a2e3d59cf7441fe7920aa1d110881ac41a38902b47b47e13379df0a95f85635",
+      "pdf_sha256": "0798ffd22965076126d81c7146f6d0f666b78ed2f617935d1de102d7b5c0c3bc"
+    },
+    {
+      "figure": "Fig4-13",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3780
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "92727719df8abdce9aadedb59c881a20b69913c375117cefd0e759c063a909b7",
+      "pdf_sha256": "94e8c2748cd9d5421d43c673c3d63d07a5f29be5c67b5114152bc14b40a2e9a9"
+    },
+    {
+      "figure": "Fig4-14",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3360
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "3e6b01692c2a8b3304bf977a8376bdb828f5b916e8090d1d0b9cfd9171e4dd23",
+      "pdf_sha256": "cfb5ffaa24b526a57dc57dafa99b62a8110043f9a922a3cebba1490ebc204e48"
+    },
+    {
+      "figure": "Fig4-15",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "7313c953087d0152227ce65b411ff89910071b9624fe93cfc0975fa773b42c7f",
+      "pdf_sha256": "4127fc37c2dfb32b9b73280082d1c31db14c0e695615b73c171841cbc09e32a2"
+    },
+    {
+      "figure": "Fig4-16",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3600
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "243e514880e70eb17a014ad76ee309c057772540171225034056b54da8304627",
+      "pdf_sha256": "760768a77097d9df0533d7cb085002d0de55fda07240e614833c25546c6e9e73"
+    },
+    {
+      "figure": "Supp-fault-ontime",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "3ec705bbf3df09565fb87c329da5659d3cf0f2fdbbf4b8271f2b864a2d86fe66",
+      "pdf_sha256": "694602a846042171bb68c629324b7a0e6e3436be7c6eee2bf34de429b73320a6"
+    },
+    {
+      "figure": "Supp-fault-ENS",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "799495636e1afd1988d7424568b391577151dc9a774bbcd5a92234be6377374f",
+      "pdf_sha256": "a39c9e3014bb6f72426aa2fac47701e1427e6ce0c1d81fb23a5d6f4081a8250e"
+    },
+    {
+      "figure": "Supp-energy",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "30803dfd83b612722525347c8f8abf2d93c12d98f6e0e85f2c8d4fa961ae2def",
+      "pdf_sha256": "ca460227aabafc2af737aa5b8b6f5bf5f4e1bafad9a5312bd5cd5626fd15fbe2"
+    },
+    {
+      "figure": "Supp-ablation",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "f2d77f5700aa151ae73a1caf034d54d0b77642f315793e3c3dc7747d2bea2030",
+      "pdf_sha256": "ceb20e72a3ea5edd96c648e3ba23f190726bfcef33efad994dcc6b0dfa2ceb45"
+    },
+    {
+      "figure": "Supp-fallback",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2220
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "f1223d71f2f8154fe6bb23d58a1246a10edb2d37cea5d6e426338a80fc872eed",
+      "pdf_sha256": "c57cf9bdc90f4e9fe063de5050ee12cd7b88e18b85e8fd4e940f7c4d430b3683"
+    },
+    {
+      "figure": "Supp-nodes",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3780
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "ba300cb4fde8e3e008de794e108d6ff8f6803ba4c5da41cbc23a4a58e4743bb4",
+      "pdf_sha256": "6da86a405a088664638b2f9305a2e8e1c80a7dd22628ba5f660df062c4e9dbeb"
+    },
+    {
+      "figure": "Supp-environment",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        3600
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "3b9b447a7b689a4ad1022ac86f0353c8fd1fc8c4b55357364881b05c5982d7f9",
+      "pdf_sha256": "69e6aeddb0f7de4282e83486699714dda862921326200d5fd9e706ce22a29f45"
+    },
+    {
+      "figure": "Supp-k",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "148409bfc116919f7d6632e24ccb285f45b847da9e0aa1e8545de6b070e55a40",
+      "pdf_sha256": "67268bedecbace671877bda56dd6a1dbc42ac20ba780595a2ae754e58a47f88e"
+    },
+    {
+      "figure": "Supp-window",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "74a4c1296b100b2b918d8a6851e01fadb06004985b9b043ea6572e0fbdee8b6c",
+      "pdf_sha256": "66f420df3edc9d6659f7295cf3be252fbde1808c3c112bb454932b491941e896"
+    },
+    {
+      "figure": "Supp-hidden",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "1046b9ebddfa38df3b3b3d412b8aa800977bb17839b084be19561398edd87dc5",
+      "pdf_sha256": "8d312d0a46ac780cd1d471aa7e5e5c79ae5b399e0faf18537b65bfae1069648e"
+    },
+    {
+      "figure": "Supp-capacity",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2310
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "2cc295e32d3eac6f9e367ffae5490d1d01defc75f1f1101bf8735f7a209c0ab6",
+      "pdf_sha256": "cdf97f11c2c1f36e303df9126a83fff869930dbc63ec02ac6656d9c995ecd121"
+    },
+    {
+      "figure": "Supp-recovery",
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ],
+      "dimensions": [
+        3803,
+        2340
+      ],
+      "pdf_fonts": [
+        "BZWJZZ+BousungEG-Light-GB"
+      ],
+      "png_sha256": "1ab291010b3a14de81dddaa31958d77eddfc8a1968c82f86766629548243b28c",
+      "pdf_sha256": "641760a22aeb02b349e9005dad561b8238d8d5472e9950de40bb9bb65664f768"
+    }
+  ]
+}

@@ -1,45 +1,61 @@
-# 最终实验运行指南
+# 运行与复现指南
 
-本次在 energy-aware-final 分支完成。第一版、第二版程序和输出保持不变；冻结配置来自第二版验证选择，正式实验未调参、未重训。新的物理与故障实现分别在 src/environment_final.py、src/routing_final.py、src/simulation_final.py；事务与删失计算在 src/final_support.py，统计绘图在 src/reporting_final.py。
+先按README安装锁定依赖并激活虚拟环境。全部路径可使用绝对路径；在项目根目录执行以下命令。无Git的ZIP解压环境受支持，不分发系统字体。
 
-## 已冻结的研究设计
-
-52个条件、200—219共20个独立种子，每条件14种方法，每次7天。核心故障0/10/20/30/40%，能源normal/pv/load/grid/pv_reference/pv_stress，恢复1/2/4/8周期；节点10/20/50/100，K5/10/20，窗口5/10/20/30，隐藏16/32/64，容量50/100/200，时限50/100/200/500，固定权重、动态范围、λ、SOC滞后和失联策略单因素敏感性，并保留IID场景。消融直接使用energy_grid的14组数据，明确为别名，不重复计入样本。
-
-主配置为对数代价、固定α=0.2、动态α范围[0.1,0.6]、λ=0。敏感性取值在正式运行前全部列入frozen_plan.json，不能据胜负选点。所有既有模型只读复用；预测器另用40200—40219独立轨迹种子测试，训练轨迹仍为10000起。
-
-## 执行命令
-
-在项目根目录使用已有.venv，或Python 3.12安装requirements-lock_final.txt：
+## 快速方式
 
 ```sh
-python -m pytest tests -v
-python formal.py --mode run --workers 3
-python formal.py --mode prediction
-python formal.py --mode audit
-python formal.py --mode reproduce
-python formal.py --mode plot
+python scripts/reproduce_project.py --mode quick --out reproduced/quick
 ```
 
-formal.py支持--config、--out。正式目录默认results_final/formal。重复run会验证缓存并跳过完整批次；修改配置、源模块或模型会拒绝复用冻结目录，必须选择新输出目录。checkpoint目录在本项目内按窗口/隐藏维度解析，跨机器移动完整项目时不需要修改旧冻结文件中的机器路径。
+该命令提取并核对21份CSV，生成17张正文实验图和12张补充图，复制4张静态示意图，生成新清单并核验33组PNG/PDF。原论文图片不会被覆盖。可使用`--font`指定Apple Songti SC、SimSun或本机文鼎简报宋；字体变化可以影响排版，不允许改变实验数值。正式附件图使用文鼎简报宋。
 
-## 模型和数据位置
+输出：`reproduced/quick/paper_figures/data/`、`figures/`、`data_extraction.json`、`figure_manifest.csv`、`data_sources.csv`、`verification.json`及`reproduced/quick/reproduction_checks.json`。
 
-- checkpoints：六组已有权重、归一化、历史和测试记录；从未重训。
-- results、results_v2：第一版、第二版原数据，原清单仍保留。
-- results_final/formal/frozen_plan.json：正式条件、种子、方法、主检验、源码与模型哈希。
-- 每个条件/种子目录：environment.npz、manifest.json、timeseries.csv.gz、metrics.csv、complete.json。
-- tables：完整运行指标、均值/标准差/t置信区间、配对差、Holm校正、恢复删失统计。
-- figures：自动生成PNG及PDF；figure_manifest.csv记录图的输入和绘图函数。
-- prediction：五种预测器的逐样本输出及测试指标；不以验证集指标代替。
-- results_final/logs：测试、运行、审计、预测和复现实际日志。
+## 完整方式
 
-事务输出先进入.staging独立目录，所有文件和校验标志齐全后才原子重命名到正式路径；进程锁阻止相同任务同时提交。中断残留保留失败信息，重试使用新事务，不承认半成品。缓存不是对恶意攻击者的加密签名，但会检测常规损坏与配置/代码/模型错配。
+```sh
+python scripts/reproduce_project.py --mode full --out reproduced/full --workers 3
+```
 
-## 解释边界
+完整方式读取现有模型和冻结配置，执行52条件×20种子×14方法；之后运行预测评估、审计、统计、数据提取和绘图。大规模实验应预留足够时间和存储；本次提交整理只实际重跑代表性七日单例，未重新训练或执行全量实验。
 
-故障事件保留原始通信索引；正式索引=事件索引−warmup，注入起点为正式时轴三分之一。未在观察结束前重新送达的恢复运行保留为右删失，recovery_periods此时表示随访长度，不是实际恢复时延；必须同时报告recovery_censored和recovery_observed。所有方法使用同一环境、候选与随机数。
+等价分步命令：
 
-单母线合成能源模型不模拟真实潮流、频率或电压暂态。SOC来自滞后独立遥测，hold策略假设理想ACK。在线预测耗时是单链路样本，选路耗时单独记录，不声称完整网络决策实时性能。预测概率可能因RF并行浮点累加出现约1e-16的差异；复现对预测数组采用1e-12容差，对外部环境要求逐元素一致，对非计时表格采用1e-10容差。
+```sh
+python formal.py --mode run --out reproduced/full/formal --workers 3
+python formal.py --mode prediction --out reproduced/full/formal
+python formal.py --mode audit --out reproduced/full/formal
+python formal.py --mode stats --out reproduced/full/formal
+python formal.py --mode prepare --out reproduced/full/formal --paper-out reproduced/full/paper_figures
+python formal.py --mode plot --out reproduced/full/formal --paper-out reproduced/full/paper_figures
+python formal.py --mode check --paper-out reproduced/full/paper_figures
+```
 
-主检验预设为六个能源场景中G_v2分别对E_tuned和R_GRU的ENS配对差，共12项，Holm控制该家族；其他比较为探索性、未统一校正。独立统计单位是20个种子，不是周期数。零差异使用p=1。结果不要求能源感知获胜；λ=0代表本次验证未选择充电价值项，不能据此主张其有效。
+`plot`会再提取一次该输出目录的数据，确保绘图输入来自同一批结果。只绘图而不改变数据时：
+
+```sh
+python scripts/plot_paper.py --data reproduced/quick/paper_figures/data --out reproduced/manual/figures
+```
+
+此底层命令仅输出29张实验图；完整清单、静态资产复制和自动核验请使用快速方式。
+
+## 统计与审计
+
+```sh
+python audit_portable.py --source results_final/formal --report reproduced/checks/audit.json
+python scripts/statistics_final.py --source results_final/formal --out reproduced/statistics
+python scripts/prepare_plot_data.py --source results_final/formal --out reproduced/compare/paper_figures/data --verify-reference
+python scripts/reproduce_final.py --source results_final/formal --out reproduced/representative
+python scripts/check_paper.py --paper results_final/paper_figures --report reproduced/checks/paper.json
+```
+
+统计入口读取逐运行指标，要求该来源目录有通过审计的`audit_final.json`，生成all_runs、summary_ci95、paired_differences、primary_holm和recovery_censoring五张表。正式目录审计报告写入独立位置；复现实验目录的审计报告允许写入该新目录，供后续统计使用。审计会核对冻结源码、模型、缓存文件和物理/通信执行轨迹。
+
+## 数据与统计定义
+
+正式种子200—219；独立预测轨迹40200—40219。均值、标准差及双侧95% t区间以20个种子为单位；配对差异按种子配对，12项预设ENS主比较统一Holm校正。恢复CSV保留删失，图形使用统一随访上限τ的KM限制平均等待周期与500次种子级自助法区间；随机种子由场景和方法哈希固定。节点图和环境图直接提取ontime；相关pdr与ontime在正式表中逐项相等，不改写任何统计表。
+
+Fig3-03为故障比例0.2、种子200的原始链路；Fig4-04为派生轨迹40200、链路0；Fig4-08为光伏压力、种子200。它们均非20个种子的平均轨迹。Ideal的2016个周期由原始记录直接提取，随包复算记录已逐点核对。
+
+所有算法/模型/参数、CSV/JSON/NPZ及原始轨迹哈希见`delivery_checks/scientific_hashes_before.json`和`scientific_hashes_after.json`。绘图清单记录来源、统计定义与输出哈希；附件及原说明的来源证据在`delivery_checks/attachment_provenance.json`。

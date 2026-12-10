@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "git_directory_present": false,
+  "tests": 16,
+  "repainted_experiments": 29,
+  "static_copied": 4,
+  "freeze_commit": null,
+  "freeze_cases": 52,
+  "freeze_seeds": 20,
+  "freeze_methods": 14,
+  "dependency_environment": "Existing Python3.12 locked venv; extracted local code/data",
+  "full_scale_rerun": false
+}

@@ -1,0 +1,51 @@
+{
+  "static_figures": [
+    "Fig3-01",
+    "Fig3-02",
+    "Fig3-04",
+    "Fig3-05"
+  ],
+  "topology": {
+    "nodes": 20,
+    "edges": 38,
+    "source": 0,
+    "destination": 10,
+    "seed": 200,
+    "representative_paths": [
+      [
+        0,
+        5,
+        6,
+        10
+      ],
+      [
+        0,
+        1,
+        12,
+        11,
+        10
+      ]
+    ]
+  },
+  "model": {
+    "window": 10,
+    "features": 6,
+    "hidden": 32
+  },
+  "routing": {
+    "alpha_fixed": 0.2,
+    "alpha_max": 0.6,
+    "alpha_min": 0.1,
+    "charge_value_lambda": 0,
+    "cost_type": "log",
+    "epsilon": 1e-06,
+    "soc_delay_periods": 1
+  },
+  "basis": {
+    "configs/final.yaml": "e75347c5fdfd4870c8725ffd3eb7abf8be3b3b79dccff87e9a22add68ed3f677",
+    "src/environment.py": "ffd003be57827d054476b16ec12f40a1617b73368564eaa397c0a318e86ff42d",
+    "src/simulation_final.py": "36caf0369b9911983bc9874094e9482fc42a6d85a30918f3e634228858b76822",
+    "src/prediction.py": "4a28fbe0b59b5c81796ee3cd5c5e679a6f6c7dee48fba334925e42f7e48bfdd9",
+    "src/routing_final.py": "79814def1d3025d214e84b24d1527e62901b533b13447dc351566d799b145cd6"
+  }
+}

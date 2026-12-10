@@ -55,7 +55,7 @@ def audit_run(dest,expected,cfg,seed):
  for col in add: assert np.allclose(add[col],measured.loc[add.index,col],equal_nan=True),col
  return True
 
-def audit(out):
+def audit(out,report_path=None):
  from formal import config_for,ROOT
  out=Path(out); frozen=json.loads((out/'frozen_plan.json').read_text()); cases=frozen['cases']; seeds=frozen['seeds']; status=dict(expected=len(cases)*len(seeds),completed=0,audited=0,missing=[],invalid=[])
  if len(seeds)!=len(set(seeds)) or len({c['id'] for c in cases})!=len(cases): raise ValueError('Duplicate plan identities')
@@ -71,6 +71,11 @@ def audit(out):
    except Exception as e: status['invalid'].append(dict(path=str(d),error=repr(e)))
   print('AUDIT',case['id'],status['audited'],flush=True)
  status['passed']=status['audited']==status['expected'] and not status['missing'] and not status['invalid']
- (out/'audit_final.json').write_text(json.dumps(status,indent=2)); return status
+ target=Path(report_path) if report_path is not None else out/'audit_final.json'
+ target.parent.mkdir(parents=True,exist_ok=True); target.write_text(json.dumps(status,indent=2)); return status
 if __name__=='__main__':
- r=audit(sys.argv[1]); print(r); sys.exit(0 if r['passed'] else 1)
+ import argparse
+ from audit_portable import run
+ root=Path(__file__).resolve().parent
+ p=argparse.ArgumentParser(); p.add_argument('--source',type=Path,default=root/'results_final/formal'); p.add_argument('--report',type=Path,default=root/'reproduced/checks/audit.json'); a=p.parse_args()
+ r=run(a.source,a.report); print(r); sys.exit(0 if r['passed'] else 1)

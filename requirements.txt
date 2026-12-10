@@ -7,3 +7,5 @@ torch
 matplotlib
 pyyaml
 pytest
+fonttools
+pillow

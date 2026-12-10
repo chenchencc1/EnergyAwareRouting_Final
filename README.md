@@ -1,76 +1,81 @@
-# 最终版运行与复现指南
+# EnergyAwareRouting_Final：课程论文实验项目
 
-本包包含最终源码、六组已训练模型、52条件×20种子×14方法的全部正式数据、统计表及43组PNG/PDF论文图表。不包含第一、二版历史实验数据；部分旧源码保留是最终模块的导入依赖，不应删除。模型无需重新训练。
+本项目研究GRU预测驱动路由、通信故障与微电网能源运行的耦合，以及能源感知机制在可靠性、时延与缺供电量之间的权衡。通信链路状态由马尔可夫或IID环境生成，预测器利用历史探测信息估计成功概率；路由与单储能设备调度共同影响缺供电量ENS和SOC。
 
-## 环境安装
+正式研究框架、算法和参数已冻结。工程交付包含16项测试、52个条件、20个正式随机种子200—219、14种对照方法，共1,040组条件—种子环境、14,560次正式方法运行。预测评估使用独立派生轨迹40200—40219，模型已训练并随项目交付。
 
-解压后进入 EnergyAwareRouting_Final。推荐 Python 3.12。macOS/Linux运行：
+## 主要结论
+
+GRU预测相对EWMA具有预测精度收益；路由结果需要结合通信与能源状态解释。能源感知V2与调优固定权重及可靠性优先基线的12项预设ENS主比较，经Holm校正均未达到0.05显著水平，不能宣称全面最优。冻结充电价值系数λ为0，因此正式结果不能单独证明充电价值项的贡献。结果来自单储能、单母线的合成离散仿真，不能视为现场电网或潮流暂态验证。
+
+## 项目结构与正式结果
+
+|位置|内容|
+|---|---|
+|`src/`|冻结算法、环境、预测和仿真源码；包括为历史源码哈希校验保留的两个reporting文件，主流程不调用旧绘图|
+|`configs/final.yaml`|冻结参数及种子定义|
+|`checkpoints/`|六组已有模型、归一化参数和训练历史|
+|`results_final/formal/`|52×20组原始环境、逐周期轨迹、指标及完成标记|
+|`results_final/formal/tables/`|全部运行、均值/标准差/95%区间、配对比较、Holm和恢复统计|
+|`results_final/formal/prediction/`|独立预测评估、既有推理耗时和代表性轨迹|
+|`results_final/paper_figures/figures/`|唯一正式论文图片：附件原字节的21张正文图、12张补充图，PNG/PDF各33个|
+|`results_final/paper_figures/data/`|正式绘图CSV；已逐项与原始数据核对|
+|`scripts/`|统计、绘图数据提取、附件绘图程序适配、产物检查及复现编排|
+|`delivery_checks/`|实际执行日志、附件来源、哈希、核对结果与验收证据|
+
+论文图片以用户指定ZIP为唯一正式版本，21张正文PNG与该ZIP逐字节一致。未提供Word文件，故没有声称另行比对Word内嵌图片。4张架构、拓扑及模型机制示意图为静态资产，来源依据见图表清单；其余17张正文实验图与12张补充图均由Python重绘。
+
+## 安装与测试
+
+推荐Python 3.12及macOS或Linux；Windows请使用WSL（事务锁依赖fcntl）。
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements-lock_final.txt
-python -m pytest tests -v
+python -m pip install -r requirements-lock_final.txt
+python -m pytest tests -q
 ```
 
-应有16项测试通过，包括`tests/test_v2.py`的5项第二版回归测试。ZIP中无需`.git`目录；运行新实验时`runtime.json`中的`commit`为`null`，冻结配置、源码和模型哈希仍照常记录。
+预期16项测试通过。ZIP解压环境不需要`.git`；新运行的`runtime.json`在没有Git时记录`commit: null`，仍记录源码和模型哈希。
 
-事务锁使用fcntl，原生Windows需通过WSL运行。依赖锁为原运行环境；Python/操作系统不同可能影响墙钟耗时或产生极小浮点差异。
+正式PNG/PDF使用文鼎简报宋（AR PL SungtiL GB，PDF内部名BousungEG-Light-GB）。重绘支持用户本机合法安装的Apple Songti SC或SimSun；字体文件不随项目分发。macOS默认使用Apple简体常规宋体；也可传`--font /绝对路径/字体文件`。不同字体和系统允许合理的渲染差异，绘图数据须通过一致性核对。
 
-## 查看交付结果
-
-FINAL_ACCEPTANCE.md：逐项验收与实际结论。
-results_final/formal/tables：all_runs、summary_ci95、paired_differences、primary_holm。
-results_final/paper_figures：21组正式论文图、14方法完整补充图及数据清单；旧43组图片归档于archives/plotting_v1。
-results_final/formal/<条件>/<种子>：环境、逐周期轨迹、指标、完成标志。
-checkpoints：六组原模型、归一化及训练记录。
-
-## 校验已交付数据
+## A. 快速复现：已交付数据 → 29张实验图
 
 ```sh
-python audit_portable.py
+python scripts/reproduce_project.py --mode quick --out reproduced/quick
+python scripts/check_paper.py --paper reproduced/quick/paper_figures --report reproduced/quick/paper_check.json
 ```
 
-该适配器仅在计算缓存身份时恢复原记录中的模型目录字符串，实际模型及源码哈希仍从当前解压目录核对。不改动原实验文件、模型或数值。它解决原缓存包含绝对路径导致的跨目录审计不兼容问题。
-
-在独立解压目录复现已有图表与单例运行：
+快速模式从正式CSV、NPZ、JSON及逐周期记录提取21份绘图CSV，逐项核对附件数据，再重绘29张实验图，并将4张静态图按原字节复制到独立输出目录。Fig4-08的Ideal直接提取正式Ideal逐周期记录；未以手工数值或仅汇总相等替代逐点检查。默认不训练模型或运行正式仿真。字体示例：
 
 ```sh
-python formal.py --mode plot
-python formal.py --mode reproduce
+python scripts/reproduce_project.py --mode quick --out reproduced/songti --font /System/Library/Fonts/Supplemental/Songti.ttc
 ```
 
-`plot`使用已审计的正式数据生成图表；`reproduce`仅重跑预先指定的`energy_grid/200`单例，不会重新开展1040组大规模实验。`scripts/final_delivery.py`可重新生成验收报告；最终包没有历史`SHA256SUMS.json`时，它会核对`frozen_plan.json`中的源码和模型哈希，不改写正式实验数据。
+## B. 完整复现：已有模型 → 全部正式实验 → 论文图片
 
-## 重新执行正式实验
-
-请使用新输出目录，保留已交付结果。全量运行会耗时并产生约8GB数据。
+以下命令将重新执行全部14,560次方法运行，耗时较长且另需约8GB以上空间；本次整理没有执行这项全量重跑。
 
 ```sh
-python formal.py --mode run --out results_final/reproduced --workers 3
-python formal.py --mode prediction --out results_final/reproduced
-python formal.py --mode audit --out results_final/reproduced
-python formal.py --mode reproduce --out results_final/reproduced
-python formal.py --mode plot --out results_final/reproduced
+python scripts/reproduce_project.py --mode full --out reproduced/full --workers 3
 ```
 
-算法与参数固定在configs/final.yaml，正式种子200—219；程序不会训练模型。完整物理假设、故障时轴、删失定义与检验家族见FINAL_RUN_GUIDE.md。该文件为历史运行说明，本页的跨目录审计方式及新输出目录命令优先。
+完整模式依次执行正式仿真、独立预测评估、数据审计、统计计算、绘图数据提取、29图重绘、静态图复制和产物核验，所有新结果位于独立目录。算法参数和模型仍使用冻结版本，推理耗时及路由墙钟时间可能因机器而变。
 
-交付结果表明GRU相对EWMA有收益，但能源感知新版12项主比较经Holm校正均未达到显著水平，不可宣称全面最优。全部数据为合成模型仿真，不是电网现场实测。
-
-
-## 论文绘图系统
+## 独立检查命令
 
 ```sh
-python scripts/plot_paper.py
-# 等价入口：python formal.py --mode plot
-# 指定本机合法字体：python scripts/plot_paper.py --font /绝对路径/字体文件.ttf
+# 正式数据完整性审计，报告写到独立目录
+python audit_portable.py --source results_final/formal --report reproduced/checks/audit.json
+# 从逐运行指标重算5张统计表，不覆盖正式表
+python scripts/statistics_final.py --source results_final/formal --out reproduced/statistics
+# 提取并逐项核对附件CSV
+python scripts/prepare_plot_data.py --source results_final/formal --out reproduced/data_check/paper_figures/data --verify-reference
+# 代表性七日、14方法复现；排除墙钟耗时列后核对
+python scripts/reproduce_final.py --source results_final/formal --out reproduced/representative
+# 核验唯一正式图片的附件字节、600 DPI、字体嵌入及数据清单
+python scripts/check_paper.py --report reproduced/checks/paper.json
 ```
 
-字体按用户确认采用Apple Songti SC（简体中文、Regular）；默认读取macOS系统字体，显式选择TTC中的简体常规字形。可通过PAPER_FONT指定路径；字体不随仓库分发。字体缺失、名称不符或缺少字形时会报错，禁止静默回退。Linux或Windows须指定本机合法的Songti SC或SimSun字体文件。
-
-输出目录为results_final/paper_figures，包含Fig3-01至Fig3-05、Fig4-01至Fig4-16，PNG为600 DPI，PDF嵌入字体，每图配套CSV；完整14方法对照以Supp命名。原始来源、筛选、统计定义、绘图函数、文件哈希与论文位置记录在figure_manifest.csv。input_hashes.json及acceptance.json记录只读验证，绘图验收报告见PLOTTING_ACCEPTANCE.md。
-
-所有实验图读取现有正式数据，均值和置信区间不重新写入原统计表。恢复图保留右删失，使用统一随访上限的限制平均恢复等待周期（RMST）及固定种子的500次自助法95%区间；这只是新的绘图派生数据，不替换正式统计。单种子图明确场景与种子，不能解释为20种子平均。完整对照包括不利结果；原12项主比较Holm结论保持不变。
-
-旧图、旧绘图代码和清单归档在archives/plotting_v1；冻结源码中的旧绘图实现保留原字节以兼容历史审计，已退出主运行流程。统计计算拆分至scripts/statistics_final.py，新绘图不触发统计重算。该模块的5张输出表已在临时目录与原结果核对一致。
+详细运行接口见[FINAL_RUN_GUIDE.md](FINAL_RUN_GUIDE.md)，实际验收记录见[FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md)。所有新实验和重绘默认使用`reproduced/`，不得指向正式交付目录。

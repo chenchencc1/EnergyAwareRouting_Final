@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "periods": 2016,
+  "scenario": "energy_pv_stress",
+  "seed": 200,
+  "source": "original Ideal timeseries.csv.gz",
+  "max_absolute_difference": {
+    "t": 0.0,
+    "soc": 4.440892098500626e-16,
+    "charge_kw": 5.38680211548126e-13,
+    "discharge_kw": 2.0872192862952943e-14,
+    "loss_kw": 2.1316282072803006e-14,
+    "load_kw": 7.105427357601002e-15,
+    "pv_kw": 7.105427357601002e-15,
+    "grid_limit_kw": 0.0
+  }
+}

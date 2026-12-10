@@ -1,0 +1,32 @@
+EXTRACTED 21 CSV; reference verification: True
+字体: Songti SC
+Fig3-03
+Fig4-01
+Fig4-02
+Fig4-03
+Fig4-04
+Fig4-05
+Fig4-06
+Supp-fault-ontime
+Supp-fault-ENS
+Fig4-07
+Supp-energy
+Fig4-08
+Fig4-09
+Supp-ablation
+Fig4-10
+Fig4-11
+Fig4-12
+Supp-recovery
+Fig4-13
+Supp-nodes
+Fig4-14
+Supp-k
+Supp-window
+Supp-hidden
+Supp-capacity
+Fig4-15
+Supp-fallback
+Fig4-16
+Supp-environment
+PAPER PASS: 21 body, 12 supplement, 600 DPI, embedded fonts, hashes

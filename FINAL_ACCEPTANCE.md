@@ -1,12 +1,34 @@
-# 最终收尾逐项验收报告
+# 最终课程论文提交验收报告
 
-正式实验已执行完毕，所有52条件×20种子=1040组环境记录、14560个方法运行均通过审计。每次七日，共29352960条方法级调度记录。正式种子200—219；预测器使用派生轨迹40200—40219。不使用验证数据替代正式结果，不重新训练或按正式结果选择参数。
+基于远端main的7b5eed9d3cbc7543afde105a035632eeb04239ff整理。用户提供的最终论文图表ZIP是唯一正式绘图版本，附件SHA256及完整文件哈希见delivery_checks/attachment_provenance.json。
 
-## 主检验真实结果
+本次仅做工程整合、绘图替换、旧文件清理和复现入口完善。未重新训练模型，未重跑全量正式实验；代表性七日重跑和全部29张实验图重绘均已实际执行。
 
-下面是预先定义的12项主比较，负ENS差表示G_v2缺供电更少。区间为种子配对t区间，p值为双侧检验的Holm校正值。解释必须逐场景进行，不能从个别结果推出全面最优。
+## 实际验收
 
-|场景|比较|ENS配对差 kWh|95% CI|Holm p|
+|检查|实际结果与证据|
+|---|---|
+|16项测试|工作目录16/16通过；无.git的实际ZIP解压副本16/16通过，日志tests.log、zip_tests.log|
+|正式数据完整性|52条件×20种子=1040/1040记录通过审计；14方法共14560次正式运行；缺失0、无效0，formal_audit.json与audit.log|
+|附件原图|21正文＋12补充，PNG/PDF各33个；全部与附件字节一致，600 DPI、字体嵌入；official_paper.json|
+|静态资产|Fig3-01、02、04、05共4张静态示意图按原字节保存，绘制依据见figure_manifest.csv|
+|CSV逐项核对|21份绘图输入全部从正式CSV/NPZ/JSON/逐周期记录重新提取并核对通过；data_extraction.json|
+|Ideal逐点检查|Fig4-08的Ideal直接与光伏压力场景种子200原始记录2016周期比对；最大绝对差约5.4e-13，容差1e-10；ideal_period_comparison.json|
+|统计核对|独立重算全部5表并与正式表比较通过；另构建没有tables目录、仅有1040份指标和审计元数据的来源目录，同样能独立生成5表并核对；statistics_comparison.json、statistics_independent.json|
+|七日复现|energy_grid/200、14方法、7日单例重跑通过；确定性环境相同，预测浮点容差1e-12，排除routing_us墙钟列；representative.json|
+|全部实验图重绘|17正文实验图＋12补充图=29张，另复制4张静态图；图像600 DPI、PDF嵌入字体、清单与CSV检查通过；quick_result.json、repainted_paper.json、quick.log|
+|无Git独立运行|实际构建并解压不含.git的完整ZIP，16项测试和29图重绘通过；冻结入口生成commit:null，52条件、20种子和14方法；zip_validation.json|
+|科研保护|6413个算法源码、模型、冻结配置、正式数据/统计/日志文件的前后SHA256完全相同；scientific_hashes_before.json、scientific_hashes_after.json及hash_comparison.json|
+|旧图清理|旧绘图归档、旧PNG/PDF、重复绘图脚本和旧清单从main清理；冻结范围内src/reporting.py和reporting_final.py原字节保留，所有旧绘图调用解除；Git历史不重写|
+|依赖与字体|使用现有锁定Python3.12环境实际运行。正式附件为文鼎简报宋；重绘实际使用本机Apple Songti SC简体常规字形。支持本机SimSun，不分发系统字体|
+
+所有证据文件均位于delivery_checks。未提供Word论文文件，因此验证的是正文PNG与用户指定正式ZIP逐字节相同，未额外声称独立比对Word内嵌图片。原始附件说明与验收陈述保存在来源JSON中，当前项目通过情况以本报告和实际日志为准。
+
+## 科研结果保持不变
+
+以下12项主比较直接从正式primary_holm.csv读取，均未通过0.05阈值。不能宣称能源感知算法全面最优；λ=0也不支持单独归因充电价值项。GRU预测驱动、通信与能源耦合以及多目标权衡仍为研究重点。全部实验为单储能、单母线合成离散仿真。
+
+|场景|比较|配对ENS差（kWh）|95% CI|Holm p|
 |---|---|---:|---|---:|
 |energy_grid|G_v2 minus E_tuned|0.2644|[-1.2811, 1.8100]|1|
 |energy_grid|G_v2 minus R_GRU|-0.5657|[-1.2517, 0.1204]|0.8048|
@@ -21,39 +43,21 @@
 |energy_pv_stress|G_v2 minus E_tuned|0.1201|[-0.9308, 1.1710]|1|
 |energy_pv_stress|G_v2 minus R_GRU|-1.4382|[-3.0867, 0.2103]|0.7525|
 
-## 预测器独立评估
+## 可执行复现命令
 
-            mae      rmse     brier
-model                              
-EWMA   0.163861  0.255767  0.130280
-GRU    0.132576  0.217135  0.111996
-LSTM   0.132170  0.216899  0.111893
-MA     0.205656  0.306139  0.158641
-RF     0.133258  0.217267  0.112056
+```sh
+python -m pytest tests -q
+python scripts/reproduce_project.py --mode quick --out reproduced/quick
+python scripts/check_paper.py --paper reproduced/quick/paper_figures --report reproduced/quick/paper_check.json
+python audit_portable.py --source results_final/formal --report reproduced/checks/audit.json
+python scripts/statistics_final.py --source results_final/formal --out reproduced/statistics
+python scripts/reproduce_final.py --source results_final/formal --out reproduced/representative
+```
 
-这些指标来自20条新轨迹；GRU、LSTM和RF模型本身未改变。GRU路由对EWMA的全部正式配对结果见paired_differences.csv的E minus C，RF对照为E minus D。预测精度本身不能证明联合系统中全面最优。λ=0为验证选择，因此本次不能证明充电价值模型贡献；能源感知机制定位为可靠性、时延与能源状态之间的多目标权衡。
+完整全量复现的运行接口已经提供，本次未实际执行全量重跑：
 
-## 逐项验收
+```sh
+python scripts/reproduce_project.py --mode full --out reproduced/full --workers 3
+```
 
-|要求|验收状态与证据|
-|---|---|
-|保留第一、二版|旧src模块、模型、results和results_v2未覆盖；历史Git提交保留，原README另存archives。新模块使用_final后缀|
-|物理配置化|configs/final.yaml包含功率、周期、效率、SOC、初始SOC、PV峰值、负荷范围和电网限额，通信转移矩阵/探测次数/预热可配置；默认物理结果与旧版边界回归一致|
-|故障时轴|从正式时轴三分之一处注入，manifest保留原始事件索引与warmup；审计检查故障期间真实q为0|
-|恢复删失|additional_metrics保留未恢复运行、删失标志和随访长度；tables/recovery_censoring.csv不删除失败记录。删失时间不得当实际恢复时间|
-|事务缓存|独立暂存目录、进程锁、全部文件哈希、原子目录重命名；损坏、身份变化拒绝复用，中断记录保留|
-|全链路边界|16项测试全部通过；包含14方法全成功、全失败、无路径、超时保持、故障时轴、右删失、参数回归、路由冻结等价、事务中断及篡改检测|
-|冻结与正式入口|formal.py run/audit/prediction/reproduce/plot；frozen_plan.json在正式运行前记录条件、种子、方法、源码模型哈希及主检验，不根据测试效果变更|
-|六类实验|独立预测、通信故障、能源扰动、消融别名、恢复、参数敏感性全部完成，14方法均保留；另有IID|
-|审计|audit_final.json：1040/1040，逐方法/周期/环境/路径/实际传输/电池执行/遥测/指标/哈希复核|
-|可复现性|energy_grid/200独立重跑14方法七日通过；环境完全相同；RF浮点差3.3e-16以内，容差和排除墙钟项记录于reproduction.json|
-|统计|all_runs、summary_ci95、paired_differences、primary_holm；独立单位为20种子，探索性结果不冒称统一显著性|
-|图表|从审计通过数据自动生成PNG/PDF；figure_manifest.csv标记输入、绘图函数、配置哈希和样本数|
-|模型与依赖|六组原模型只读复用；requirements-lock_final.txt和runtime.json记录实际环境；模型哈希在冻结计划|
-|文档与源码|FINAL_RUN_GUIDE.md、README更新、此报告；完整工程保存在项目目录，未推送主分支|
-
-## 研究范围和限制
-
-本项目为合成通信与能源、单储能单母线的离散仿真，不是现场实测或潮流暂态验证。不扩展多储能或业务竞争。历史SOC来自简化独立遥测，hold使用理想ACK。候选路由为有限K路径近似；预测和选路时间分别记录，不以批量推理均值宣称端到端实时性。消融energy_grid只作同一数据的不同视角，不重复累计独立样本。部分敏感性条件与默认条件等价，按条件分别展示，不汇总成额外独立证据。
-
-本报告和原始表提供真实结果与适用边界；论文重点应为GRU预测驱动、通信—能源耦合、能源感知的多目标权衡，不能要求算法必须胜出。
+所有新输出默认位于reproduced，正式交付数据与论文原图均受保护。渲染差异允许来自字体、操作系统和依赖实现；数值核对不允许因此跳过。计时指标重跑时依机器变化，不据此修改正式结果。

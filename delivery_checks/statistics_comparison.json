@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "files": [
+    "primary_holm.csv",
+    "all_runs.csv",
+    "paired_differences.csv",
+    "recovery_censoring.csv",
+    "summary_ci95.csv"
+  ],
+  "rtol": 1e-10,
+  "atol": 1e-10
+}

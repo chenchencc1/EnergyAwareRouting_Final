@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "case": "energy_grid",
+  "seed": 200,
+  "methods": 14,
+  "days": 7,
+  "excluded": [
+    "wall clock routing_us"
+  ],
+  "max_array_differences": {
+    "q": 0.0,
+    "delay": 0.0,
+    "obs": 0.0,
+    "target": 0.0,
+    "uniform": 0.0,
+    "jitter": 0.0,
+    "load": 0.0,
+    "pv": 0.0,
+    "grid": 0.0,
+    "incidence": 0.0,
+    "edges": 0.0,
+    "estimated_delay": 0.0,
+    "prediction_EWMA": 0.0,
+    "prediction_RF": 3.3306690738754696e-16,
+    "prediction_GRU": 0.0
+  },
+  "prediction_tolerance": 1e-12
+}
